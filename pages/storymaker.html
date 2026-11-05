@@ -271,6 +271,13 @@
         #text-transfer-modal.open { display:flex; }
         #settings-modal { display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,.75); align-items:center; justify-content:center; padding:24px; }
         #settings-modal.open { display:flex; }
+        #examples-modal { display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,.75); align-items:center; justify-content:center; padding:24px; }
+        #examples-modal.open { display:flex; }
+        .examples-window { width:min(620px, 96vw); max-height:90vh; overflow-y:auto; background:#222; border:1px solid #555; border-radius:8px; }
+        .examples-list { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; padding:18px; }
+        .example-story-btn { width:100%; min-height:48px; padding:10px 12px; background:#2d2d2d; color:#fff; border:1px solid #555; border-radius:5px; text-align:left; cursor:pointer; font-size:14px; }
+        .example-story-btn:hover { background:var(--toolbar-hover, #005a9e); border-color:var(--toolbar-button, #007acc); }
+        .examples-status { padding:0 18px 18px; color:#aaa; font-size:13px; }
         .simple-window { width:min(620px, 96vw); max-height:90vh; overflow-y:auto; background:#222; border:1px solid #555; border-radius:8px; padding:18px; scrollbar-color:var(--settings-scrollbar-thumb, #007acc) var(--settings-scrollbar-track, #1e1e1e); scrollbar-width:auto; }
         .simple-window::-webkit-scrollbar { width:12px; }
         .simple-window::-webkit-scrollbar-track { background:var(--settings-scrollbar-track, #1e1e1e); }
@@ -423,6 +430,7 @@
         <button class="toolbar-btn" data-toolbar-id="settings" onclick="openSettings()">Settings</button>
         <button class="toolbar-btn" data-toolbar-id="save-json" onclick="saveProject()">Save JSON</button>
         <button class="toolbar-btn" data-toolbar-id="load-json" onclick="loadProject()">Load JSON</button>
+        <button class="toolbar-btn" data-toolbar-id="examples" onclick="openExamples()">Example Stories</button>
         <button class="toolbar-btn" data-toolbar-id="export-text" onclick="openTextTransfer('export')">Export Text</button>
         <button class="toolbar-btn" data-toolbar-id="export-html-text" onclick="openTextTransfer('export-html')">Export HTML Text</button>
         <button class="toolbar-btn" data-toolbar-id="import-text" onclick="openTextTransfer('import')">Import Text</button>
@@ -592,6 +600,13 @@
             </div>
         </div>
     </div>
+    <div id="examples-modal" role="dialog" aria-modal="true" aria-label="Example stories">
+        <div class="examples-window">
+            <div class="preview-header"><strong>Example Stories</strong><button class="btn-small" onclick="closeExamples()">Close</button></div>
+            <div id="examples-list" class="examples-list"></div>
+            <div id="examples-status" class="examples-status"></div>
+        </div>
+    </div>
 
     <script>
         // Core state
@@ -641,9 +656,9 @@
         let savedStorySettings = {};
         try { savedStorySettings = JSON.parse(safeStorageGet('storyMakerSettings', '{}')) || {}; }
         catch (error) { savedStorySettings = {}; }
-        const defaultToolbarOrder = ['add-start','add-text','add-button','add-image','add-javascript','add-random','add-input','add-logic','export-html','preview','documentation','settings','save-json','load-json','export-text','export-html-text','import-text','clear','gemini'];
+        const defaultToolbarOrder = ['add-start','add-text','add-button','add-image','add-javascript','add-random','add-input','add-logic','export-html','preview','documentation','settings','save-json','load-json','examples','export-text','export-html-text','import-text','clear','gemini'];
         const defaultEditorAppearance = { pageBackground:'#1e1e1e', pageFont:'Arial, sans-serif', toolbarBackground:'#2d2d2d', toolbarText:'#ffffff', toolbarButton:'#007acc', toolbarHover:'#005a9e', toolbarSecondary:'#6f42c1', nodeBackground:'#2d2d2d', nodeBorder:'#007acc', nodeHighlight:'#ffa500', unconnectedHighlight:'#ff5b5b', nodeText:'#ffffff', nodeFont:'Arial, sans-serif' };
-        const toolbarLabels = { 'add-start':'+ Start', 'add-text':'+ Text', 'add-button':'+ Buttons', 'add-image':'+ Image', 'add-javascript':'+ JavaScript', 'add-random':'+ Random', 'add-input':'+ User Input', 'add-logic':'+ Logic', 'export-html':'Export HTML', preview:'Preview', documentation:'Documentation', settings:'Settings', 'save-json':'Save JSON', 'load-json':'Load JSON', 'export-text':'Export Text', 'export-html-text':'Export HTML Text', 'import-text':'Import Text', clear:'Clear Canvas', gemini:'Generate with Gemini' };
+        const toolbarLabels = { 'add-start':'+ Start', 'add-text':'+ Text', 'add-button':'+ Buttons', 'add-image':'+ Image', 'add-javascript':'+ JavaScript', 'add-random':'+ Random', 'add-input':'+ User Input', 'add-logic':'+ Logic', 'export-html':'Export HTML', preview:'Preview', documentation:'Documentation', settings:'Settings', 'save-json':'Save JSON', 'load-json':'Load JSON', examples:'Example Stories', 'export-text':'Export Text', 'export-html-text':'Export HTML Text', 'import-text':'Import Text', clear:'Clear Canvas', gemini:'Generate with Gemini' };
         const storySettings = Object.assign({ enabled: true, defaultWait: 1000, animation: 'instant', interval: 45, buttonLabel: 'Choice', inputPrompt: 'Enter your response:', defaultText: 'Enter your text here...', defaultQuestion: 'Question text', advanced: true, buttonTiming: false, highlightUnconnected: false, gridSnap: false, gridSize: 20, toolbarOverflow:'scroll', appearance: { ...defaultEditorAppearance }, appearanceProfiles: {}, toolbarOrder: defaultToolbarOrder.slice() }, savedStorySettings);
         storySettings.appearance = Object.assign({}, defaultEditorAppearance, storySettings.appearance || {});
         storySettings.appearanceProfiles = (storySettings.appearanceProfiles && typeof storySettings.appearanceProfiles === 'object') ? storySettings.appearanceProfiles : {};
@@ -1840,6 +1855,88 @@
             document.getElementById('settings-modal').classList.remove('open');
         }
 
+        let exampleStories = [];
+        function formatExampleName(fileName) {
+            return String(fileName).replace(/\.json$/i, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[._-]+/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function renderExampleStories() {
+            const list = document.getElementById('examples-list');
+            const status = document.getElementById('examples-status');
+            list.innerHTML = '';
+            if (!exampleStories.length) {
+                status.textContent = 'No example stories were found.';
+                return;
+            }
+            status.textContent = '';
+            exampleStories.forEach(story => {
+                const button = document.createElement('button');
+                button.className = 'example-story-btn';
+                button.textContent = story.name;
+                button.onclick = () => loadExampleStory(story);
+                list.appendChild(button);
+            });
+        }
+
+        async function findExampleStories() {
+            // A manifest is the reliable option on static hosts such as GitHub Pages.
+            try {
+                const response = await fetch('../example-stories/index.json', { cache: 'no-store' });
+                if (response.ok) {
+                    const manifest = await response.json();
+                    const entries = Array.isArray(manifest) ? manifest : manifest.stories;
+                    if (Array.isArray(entries)) {
+                        return entries.map(entry => {
+                            const path = typeof entry === 'string' ? entry : entry && (entry.path || entry.file || entry.url);
+                            return path ? { path, name: typeof entry === 'object' && entry.name ? entry.name : formatExampleName(path.split('/').pop()) } : null;
+                        }).filter(Boolean);
+                    }
+                }
+            } catch (error) { /* Try a server directory listing below. */ }
+
+            // This also works when the site is served by a development server that lists directories.
+            try {
+                const response = await fetch('../example-stories/', { cache: 'no-store' });
+                if (!response.ok) return [];
+                const html = await response.text();
+                const documentFragment = new DOMParser().parseFromString(html, 'text/html');
+                return [...documentFragment.querySelectorAll('a[href]')].map(link => link.getAttribute('href'))
+                    .filter(path => path && /\.json$/i.test(path) && !/index\.json$/i.test(path))
+                    .map(path => ({ path: new URL(path, response.url).href, name: formatExampleName(path.split('/').pop()) }));
+            } catch (error) { return []; }
+        }
+
+        async function openExamples() {
+            const status = document.getElementById('examples-status');
+            document.getElementById('examples-modal').classList.add('open');
+            document.getElementById('examples-list').innerHTML = '';
+            status.textContent = 'Loading examples…';
+            exampleStories = await findExampleStories();
+            renderExampleStories();
+        }
+
+        function closeExamples() {
+            document.getElementById('examples-modal').classList.remove('open');
+        }
+
+        async function loadExampleStory(story) {
+            const status = document.getElementById('examples-status');
+            status.textContent = `Loading ${story.name}…`;
+            try {
+                const exampleRoot = new URL('../example-stories/', document.baseURI);
+                const storyUrl = /^https?:\/\//i.test(story.path) ? story.path : new URL(story.path, exampleRoot);
+                const response = await fetch(storyUrl, { cache: 'no-store' });
+                if (!response.ok) throw new Error(`Could not load ${response.status}`);
+                const project = await response.json();
+                if (!Array.isArray(project.nodes) || !Array.isArray(project.connections)) throw new Error('This file is not a valid story project.');
+                if (project.settings) restoreProjectSettings(project);
+                installGeneratedStory(project, true);
+                closeExamples();
+            } catch (error) {
+                status.textContent = `Could not load ${story.name}: ${error.message}`;
+            }
+        }
+
         function openGeminiGenerator() {
             document.getElementById('gemini-key').value = safeStorageGet('storyMakerGeminiKey', '') || '';
             document.getElementById('gemini-modal').classList.add('open');
@@ -1929,7 +2026,7 @@
             } finally { button.disabled = false; }
         }
 
-        function installGeneratedStory(generated) {
+        function installGeneratedStory(generated, preserveLayout = false) {
             if (!Array.isArray(generated.nodes) || !generated.nodes.length) throw new Error('The response did not contain any nodes.');
             if (!generated.nodes.some(node => node.type === 'start')) throw new Error('The generated story has no Start node.');
             pushUndoState();
@@ -1953,14 +2050,17 @@
                         typeof output === 'string' ? { label: output, chance: 100 / Math.max(1, data.outputs.length) } : output
                     );
                 }
-                return { id: nextNodeId++, type: source.type, x: 0, y: 0, data };
+                return { id: nextNodeId++, type: source.type,
+                    x: preserveLayout && Number.isFinite(Number(source.x)) ? Number(source.x) : 0,
+                    y: preserveLayout && Number.isFinite(Number(source.y)) ? Number(source.y) : 0,
+                    data };
             });
             const idMap = new Map(generated.nodes.map((source, index) => [String(source.id), nodes[index].id]));
             connections = (Array.isArray(generated.connections) ? generated.connections : []).map(source => ({
                 id: nextConnectionId++, fromNode: idMap.get(String(source.fromNode)), fromPort: Number(source.fromPort) || 0,
                 toNode: idMap.get(String(source.toNode)), toPort: 0
             })).filter(connection => connection.fromNode && connection.toNode);
-            layoutGeneratedStory();
+            if (!preserveLayout) layoutGeneratedStory();
             canvas.querySelectorAll('.node').forEach(node => node.remove());
             clearSelection(); nodes.forEach(node => renderNode(node)); redrawConnections();
             panX = 0; panY = 0; scale = 1; updateCanvasTransform();
@@ -2011,12 +2111,16 @@
         document.getElementById('settings-modal').addEventListener('click', (event) => {
             if (event.target.id === 'settings-modal') closeSettings();
         });
+        document.getElementById('examples-modal').addEventListener('click', (event) => {
+            if (event.target.id === 'examples-modal') closeExamples();
+        });
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') closePreview();
             if (event.key === 'Escape') closeDocumentation();
             if (event.key === 'Escape') closeGeminiGenerator();
             if (event.key === 'Escape') closeTextTransfer();
             if (event.key === 'Escape') closeSettings();
+            if (event.key === 'Escape') closeExamples();
         });
 
         // Properties panel

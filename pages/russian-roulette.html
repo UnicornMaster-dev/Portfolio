@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A customizable fictional Russian roulette probability game that runs entirely in your browser.">
+  <title>Russian Roulette Simulator · UnicornMaster-Dev</title>
+  <style>
+    :root { --ink:#f6f7fb; --muted:#a8afc1; --bg:#100d19; --panel:#1b1628; --line:#3a2e51; --purple:#b58cff; --pink:#ff7297; --green:#78e0b0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:radial-gradient(circle at 50% -10%,#41275d 0,#1a1226 35%,#100d19 75%); font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button, input { font:inherit; color:inherit; }
+    .shell { width:min(1050px,calc(100% - 32px)); margin:auto; padding:34px 0 54px; }
+    header { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:25px; }
+    .eyebrow { color:var(--purple); font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:6px 0 5px; font-size:clamp(32px,6vw,62px); letter-spacing:-.055em; line-height:1; }
+    .intro { color:var(--muted); margin:0; max-width:570px; }
+    .back { color:var(--muted); text-decoration:none; border:1px solid var(--line); border-radius:10px; padding:10px 14px; white-space:nowrap; transition:.2s ease; }
+    .back:hover { color:var(--ink); border-color:var(--purple); background:#ffffff08; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:20px; align-items:start; }
+    .card { background:#1b1628e8; border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 22px 60px #0005; }
+    .stage { min-height:470px; display:grid; place-items:center; text-align:center; overflow:hidden; position:relative; }
+    .stage::before { content:""; position:absolute; width:330px; height:330px; border-radius:50%; background:#b58cff0d; box-shadow:0 0 90px #b58cff1c; }
+    .stage-content { position:relative; z-index:1; width:100%; }
+    .cylinder { width:182px; aspect-ratio:1; margin:4px auto 25px; border:13px solid #55416f; border-radius:50%; background:radial-gradient(circle,#312542 0 27%,#170f22 28% 34%,#745796 35% 38%,#241936 39% 100%); box-shadow:inset 0 0 0 10px #100c18,0 15px 35px #0008; display:grid; place-items:center; transition:transform .5s ease; }
+    .cylinder.spinning { animation:spin .7s ease-in-out; }
+    .cylinder::after { content:""; width:19px; height:19px; border-radius:50%; background:#0b0810; box-shadow:0 0 0 5px #886aa7; }
+    @keyframes spin { 0%{transform:rotate(0)} 45%{transform:rotate(220deg)} 100%{transform:rotate(360deg)} }
+    .status { min-height:32px; margin:0 auto 8px; font-size:23px; font-weight:800; }
+    .status.muted { color:var(--muted); font-size:18px; font-weight:500; }
+    .status.danger { color:var(--pink); }
+    .status.safe { color:var(--green); }
+    .substatus { color:var(--muted); min-height:24px; margin:0 0 25px; }
+    .target-control { margin:0 auto 18px; color:var(--muted); }
+    .target-label { display:block; margin-bottom:9px; }
+    .player-choices { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+    .player-choice { border:1px solid var(--line); background:#100d19; border-radius:10px; padding:9px 12px; cursor:pointer; transition:.2s ease; }
+    .player-choice:hover { border-color:var(--purple); transform:translateY(-1px); }
+    .player-choice.selected { color:#160e25; background:var(--purple); border-color:var(--purple); font-weight:800; }
+    .player-choice.turn::before { content:'• '; color:var(--green); }
+    .player-choice.selected::before { color:#160e25; }
+    .player-choice:disabled { opacity:.35; cursor:not-allowed; transform:none; }
+    .turn-roll { margin-bottom:12px; }
+    .primary { border:0; background:linear-gradient(135deg,var(--purple),#8c65df); color:#160e25; border-radius:11px; padding:13px 24px; font-weight:800; cursor:pointer; box-shadow:0 8px 24px #9b78ef33; transition:.2s ease; }
+    .primary:hover { transform:translateY(-2px); filter:brightness(1.1); }
+    .primary:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid #b58cff88; outline-offset:3px; }
+    .settings h2, .stats h2, .note h2 { margin:0 0 17px; font-size:13px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+    .field { display:grid; grid-template-columns:1fr 82px; gap:12px; align-items:center; margin:0 0 15px; }
+    .field label { color:#ddd8e9; }
+    .field small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+    input[type=number] { width:100%; border:1px solid var(--line); background:#100d19; border-radius:9px; padding:9px 10px; text-align:center; }
+    .settings .primary { width:100%; margin-top:6px; }
+    .stats { margin-top:20px; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .stat { background:#100d19aa; border-radius:10px; padding:12px; }
+    .stat b { display:block; font-size:24px; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .note { margin-top:20px; color:var(--muted); font-size:13px; }
+    .note p { margin:0; }
+    .error { color:var(--pink); font-size:13px; min-height:20px; margin:10px 0 0; }
+    @media (max-width:760px) { .shell{width:min(100% - 20px,520px);padding-top:22px} header{align-items:start;flex-direction:column}.back{order:-1}.layout{grid-template-columns:1fr}.stage{min-height:420px}.card{padding:18px} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><div class="eyebrow">A fictional browser simulation</div><h1>Russian Roulette</h1><p class="intro">Configure the chamber, spin the cylinder, and see how long your luck lasts. No real-world equipment is involved.</p></div>
+      <a class="back" href="../index.html#projects">← Portfolio</a>
+    </header>
+    <div class="layout">
+      <section class="card stage" aria-live="polite">
+        <div class="stage-content"><div id="cylinder" class="cylinder" aria-hidden="true"></div><p id="status" class="status muted">Set your game, then spin for the first player.</p><p id="substatus" class="substatus">The spinner decides who gets the choice.</p><div class="target-control"><span class="target-label">Choose who to shoot</span><div id="player-choices" class="player-choices" role="group" aria-label="Choose a target"></div></div><button id="roll" class="primary turn-roll" type="button">Spin for first player</button><br><button id="pull" class="primary" type="button" disabled>Shoot selected target</button></div>
+      </section>
+      <aside>
+        <section class="card settings"><h2>Game setup</h2><div class="field"><label for="players">Players <small>Includes you</small></label><input id="players" type="number" min="1" max="12" value="4"></div><div class="field"><label for="bullets">Bullets <small>Remove the target</small></label><input id="bullets" type="number" min="0" max="24" value="1"></div><div class="field"><label for="blanks">Blanks <small>Pass the turn</small></label><input id="blanks" type="number" min="0" max="24" value="5"></div><div class="field"><label for="rounds">Rounds <small>Maximum trigger pulls</small></label><input id="rounds" type="number" min="1" max="100" value="6"></div><p id="error" class="error" role="alert"></p><button id="start" class="primary" type="button">Start new game</button></section>
+        <section class="card stats"><h2>This game</h2><div class="stat-grid"><div class="stat"><b id="pulls">0</b><span>Pulls</span></div><div class="stat"><b id="remaining">—</b><span>Rounds left</span></div><div class="stat"><b id="safe">0</b><span>Safe pulls</span></div><div class="stat"><b id="chance">—</b><span>Next-pull risk</span></div></div></section>
+        <section class="card note"><h2>How it works</h2><p>The spinner chooses who holds the turn. That player can shoot themselves or someone else. A safe self-shot gives them another choice; a safe shot at another player passes them the turn. When someone is eliminated, the chamber resets and the survivors spin again.</p></section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id); let chamber = [], pullCount = 0, safePulls = 0, gameActive = false, config = null, players = [], currentPlayer = 0, selectedTarget = 0, firstTurnRolled = false;
+    function readConfig() { const playersCount=Number($('players').value), bullets=Number($('bullets').value), blanks=Number($('blanks').value), rounds=Number($('rounds').value); if (![playersCount,bullets,blanks,rounds].every(Number.isInteger)||playersCount<1||playersCount>12||bullets<0||blanks<0||rounds<1||bullets+blanks<1||bullets+blanks>48||rounds>100) return null; return {playersCount,bullets,blanks,rounds}; }
+    function shuffle(items) { for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];} return items; }
+    function loadChamber() { chamber=shuffle([...Array(config.bullets).fill('bullet'),...Array(config.blanks).fill('blank')]); }
+    function updateStats() { $('pulls').textContent=pullCount; $('remaining').textContent=Math.max(config?config.rounds-pullCount:0,0); $('safe').textContent=safePulls; $('chance').textContent=chamber.length&&config?Math.round(chamber.filter(x=>x==='bullet').length/chamber.length*100)+'%':'—'; }
+    function activePlayers() { return players.filter(player => player.alive); }
+    function updateTargets() { const choices=$('player-choices'); choices.innerHTML=''; players.forEach((player,index)=>{if(player.alive){const button=document.createElement('button');button.type='button';button.className='player-choice'+(index===selectedTarget?' selected':'')+(index===currentPlayer?' turn':'');button.textContent=index===0?'You':'Player '+(index+1);button.disabled=!firstTurnRolled;button.setAttribute('aria-pressed',index===selectedTarget);button.onclick=()=>{selectedTarget=index;updateTargets();};choices.append(button);}}); }
+    function nextTurn() { const alive=activePlayers(); if(alive.length<2)return; let position=alive.findIndex(player=>player.index===currentPlayer); currentPlayer=alive[(position+1)%alive.length].index; }
+    function rollFirstTurn() { if(!gameActive)return; const alive=activePlayers(); currentPlayer=alive[Math.floor(Math.random()*alive.length)].index; firstTurnRolled=true;$('roll').disabled=true;$('pull').disabled=false;updateTargets();$('status').className='status muted';$('status').textContent='Player '+(currentPlayer+1)+' goes first.';$('substatus').textContent='Choose any active player, then pull the trigger.'; }
+    function startGame() { config=readConfig(); if(!config){$('error').textContent='Use 1–12 players and valid whole numbers.';return;} $('error').textContent='';pullCount=0;safePulls=0;currentPlayer=0;players=Array.from({length:config.playersCount},(_,index)=>({alive:true,index}));gameActive=true;loadChamber();updateTargets();$('status').className='status muted';$('status').textContent='The chamber is loaded.';$('substatus').textContent='You are Player 1. Choose a target.';$('pull').disabled=false;updateStats(); }
+    function pullTrigger() { if(!gameActive)return; const targetIndex=Number($('target').value), targetPlayer=players[targetIndex]; if(!targetPlayer||!targetPlayer.alive)return; $('cylinder').classList.remove('spinning');void $('cylinder').offsetWidth;$('cylinder').classList.add('spinning');const result=chamber.pop();pullCount++;if(result==='bullet'){targetPlayer.alive=false;const remaining=activePlayers();if(remaining.length<=1){gameActive=false;$('status').className='status danger';$('status').textContent='Bang. '+(targetIndex===0?'You are out.':'Player '+(targetIndex+1)+' is out.');$('substatus').textContent=(remaining[0].index===0?'You win.':'Player '+(remaining[0].index+1)+' wins.');$('pull').disabled=true;}else{$('status').className='status danger';$('status').textContent='Bang. Target eliminated.';$('substatus').textContent=(targetIndex===0?'You are out.':'Player '+(targetIndex+1)+' is out.')+' Choose another active target.';if(currentPlayer===targetIndex)currentPlayer=activePlayers()[0].index;updateTargets();}}else{safePulls++;if(pullCount>=config.rounds){gameActive=false;$('status').className='status safe';$('status').textContent='Rounds complete.';const winner=activePlayers().find(player=>player.index===0)||activePlayers()[0];$('substatus').textContent=(winner.index===0?'You win on points.':'Player '+(winner.index+1)+' wins on points.');$('pull').disabled=true;}else{nextTurn();$('status').className='status safe';$('status').textContent='Click. Still safe.';$('substatus').textContent='Player '+(currentPlayer+1)+' takes the next turn.';if(!chamber.length)loadChamber();}}updateStats(); }
+    function startGame() { config=readConfig(); if(!config){$('error').textContent='Use 1 to 12 players and valid whole numbers.';return;} $('error').textContent='';pullCount=0;safePulls=0;currentPlayer=0;selectedTarget=0;firstTurnRolled=false;players=Array.from({length:config.playersCount},(_,index)=>({alive:true,index}));gameActive=true;loadChamber();updateTargets();$('status').className='status muted';$('status').textContent='The chamber is loaded.';$('substatus').textContent='Roll to see who goes first.';$('roll').disabled=false;$('pull').disabled=true;updateStats(); }
+    function pullTrigger() { if(!gameActive||!firstTurnRolled)return; const targetIndex=selectedTarget, targetPlayer=players[targetIndex]; if(!targetPlayer||!targetPlayer.alive)return; $('cylinder').classList.remove('spinning');void $('cylinder').offsetWidth;$('cylinder').classList.add('spinning');const result=chamber.pop();pullCount++;if(result==='bullet'){targetPlayer.alive=false;const remaining=activePlayers();if(remaining.length<=1){gameActive=false;$('status').className='status danger';$('status').textContent='Bang. '+(targetIndex===0?'You are out.':'Player '+(targetIndex+1)+' is out.');$('substatus').textContent=(remaining[0].index===0?'You win.':'Player '+(remaining[0].index+1)+' wins.');$('pull').disabled=true;}else{$('status').className='status danger';$('status').textContent='Bang. Target eliminated.';$('substatus').textContent=(targetIndex===0?'You are out.':'Player '+(targetIndex+1)+' is out.')+' Choose another active target.';if(currentPlayer===targetIndex)currentPlayer=activePlayers()[0].index;if(!players[selectedTarget].alive)selectedTarget=activePlayers()[0].index;updateTargets();}}else{safePulls++;if(pullCount>=config.rounds){gameActive=false;$('status').className='status safe';$('status').textContent='Rounds complete.';const winner=activePlayers().find(player=>player.index===0)||activePlayers()[0];$('substatus').textContent=(winner.index===0?'You win on points.':'Player '+(winner.index+1)+' wins on points.');$('pull').disabled=true;}else{nextTurn();selectedTarget=currentPlayer;updateTargets();$('status').className='status safe';$('status').textContent='Click. Still safe.';$('substatus').textContent='Player '+(currentPlayer+1)+' takes the next turn.';if(!chamber.length)loadChamber();}}updateStats(); }
+    function startGame() { config=readConfig(); if(!config){$('error').textContent='Use 1 to 12 players and valid whole numbers.';return;} $('error').textContent='';pullCount=0;safePulls=0;currentPlayer=0;selectedTarget=0;firstTurnRolled=false;players=Array.from({length:config.playersCount},(_,index)=>({alive:true,index}));gameActive=true;loadChamber();updateTargets();$('status').className='status muted';$('status').textContent='The chamber is loaded.';$('substatus').textContent='Spin to see who gets the first choice.';$('roll').textContent='Spin for first player';$('roll').disabled=false;$('pull').disabled=true;updateStats(); }
+    function spinForShooter() { if(!gameActive)return; const alive=activePlayers(); currentPlayer=alive[Math.floor(Math.random()*alive.length)].index; firstTurnRolled=true;selectedTarget=currentPlayer;$('cylinder').classList.remove('spinning');void $('cylinder').offsetWidth;$('cylinder').classList.add('spinning');$('roll').disabled=true;$('pull').disabled=false;updateTargets();$('status').className='status muted';$('status').textContent='Player '+(currentPlayer+1)+' gets the choice.';$('substatus').textContent='They can shoot themselves or any surviving player.'; }
+    function pullTrigger() { if(!gameActive||!firstTurnRolled)return; const targetIndex=selectedTarget,targetPlayer=players[targetIndex]; if(!targetPlayer||!targetPlayer.alive)return; $('cylinder').classList.remove('spinning');void $('cylinder').offsetWidth;$('cylinder').classList.add('spinning');const wasSelf=targetIndex===currentPlayer,result=chamber.pop();pullCount++;if(result==='bullet'){targetPlayer.alive=false;const remaining=activePlayers();if(remaining.length<=1){gameActive=false;$('status').className='status danger';$('status').textContent='Player '+(targetIndex+1)+' was eliminated.';$('substatus').textContent=remaining[0].index===0?'You are the last player standing.':'Player '+(remaining[0].index+1)+' is the last player standing.';$('pull').disabled=true;}else{loadChamber();currentPlayer=0;firstTurnRolled=false;selectedTarget=activePlayers()[0].index;$('status').className='status danger';$('status').textContent='Player '+(targetIndex+1)+' was eliminated.';$('substatus').textContent='The chamber reset. Spin again with '+remaining.length+' players remaining.';$('roll').textContent='Spin for next player';$('roll').disabled=false;$('pull').disabled=true;updateTargets();}}else{safePulls++;if(pullCount%config.rounds===0){loadChamber();}if(wasSelf){selectedTarget=currentPlayer;$('status').className='status safe';$('status').textContent='Safe self-shot.';$('substatus').textContent='The same player gets another choice.';}else{currentPlayer=targetIndex;selectedTarget=currentPlayer;$('status').className='status safe';$('status').textContent='Safe shot at another player.';$('substatus').textContent='Player '+(currentPlayer+1)+' gets the choice now.';}updateTargets();}updateStats(); }
+    function updateStats() { $('pulls').textContent=pullCount; const cycle=config?pullCount%config.rounds:0; $('remaining').textContent=config?(cycle===0?config.rounds:config.rounds-cycle):'-'; $('safe').textContent=safePulls; $('chance').textContent=chamber.length&&config?Math.round(chamber.filter(x=>x==='bullet').length/chamber.length*100)+'%':'-'; }
+    $('start').onclick=startGame;$('roll').onclick=spinForShooter;$('pull').onclick=pullTrigger;['players','bullets','blanks','rounds'].forEach(id=>$(id).oninput=()=>$('error').textContent='');startGame();
+  </script>
+</body>
+</html>

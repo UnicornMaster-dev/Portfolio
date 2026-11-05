@@ -1,0 +1,4421 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "type": "start",
+      "x": 495,
+      "y": -260,
+      "data": {
+        "label": "Start",
+        "ignoreUnconnected": false
+      }
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "x": 400,
+      "y": -15,
+      "data": {
+        "text": "You've been hearing strange noises from your crawl space under your bedroom. Every night you hear noises you can't explain",
+        "style": {
+          "font": "system",
+          "color": "#222222",
+          "fontSize": "",
+          "fontWeight": "",
+          "textAlign": "",
+          "webFontUrl": ""
+        },
+        "animation": "character",
+        "interval": 45
+      }
+    },
+    {
+      "id": 23,
+      "type": "button",
+      "x": 475,
+      "y": 235,
+      "data": {
+        "text": "You uncover the trapdoor down on the floor of your closet, it's unlocked but to be fair it comes with the house and you've never touched it before.",
+        "choices": [
+          {
+            "label": "Open the trapdoor",
+            "text": ""
+          },
+          {
+            "label": "Drop a smoke bomb inside",
+            "text": ""
+          },
+          {
+            "label": "Lock it and push something heavy over it",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790959978909",
+        "style": {},
+        "ignoreUnconnected": false
+      }
+    },
+    {
+      "id": 24,
+      "type": "button",
+      "x": 431.1666722766864,
+      "y": 431.2362194585037,
+      "data": {
+        "text": "Inside the crawl space it is pitch black. You might need a flashlight.",
+        "choices": [
+          {
+            "label": "Get a flashlight",
+            "text": ""
+          },
+          {
+            "label": "Drop in anyway",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790962769728"
+      }
+    },
+    {
+      "id": 26,
+      "type": "button",
+      "x": 193.21990484343345,
+      "y": 577.5528253593351,
+      "data": {
+        "text": "At the table while looking for a flashlight you find a few items. What will you take?",
+        "choices": [
+          {
+            "label": "A flashlight",
+            "text": ""
+          },
+          {
+            "label": "A flashlight and a can of spray foam",
+            "text": ""
+          },
+          {
+            "label": "A flashlight and a lighter",
+            "text": ""
+          },
+          {
+            "label": "All three items",
+            "text": ""
+          }
+        ],
+        "variable": "Items",
+        "style": {}
+      }
+    },
+    {
+      "id": 27,
+      "type": "text",
+      "x": 418.93437037086716,
+      "y": 577.2531357073462,
+      "data": {
+        "text": "You've only got 2 hands idiot."
+      }
+    },
+    {
+      "id": 28,
+      "type": "text",
+      "x": 384.17139102518775,
+      "y": 691.6982677408712,
+      "data": {
+        "text": "And No. You've never heard of pockets."
+      }
+    },
+    {
+      "id": 30,
+      "type": "button",
+      "x": 421.0692086934264,
+      "y": 808.758076054002,
+      "data": {
+        "text": "At the table while looking for a flashlight you find a few items. What will you take?",
+        "choices": [
+          {
+            "label": "A flashlight",
+            "text": ""
+          },
+          {
+            "label": "A flashlight and a can of spray foam",
+            "text": ""
+          },
+          {
+            "label": "A flashlight and a lighter",
+            "text": ""
+          }
+        ],
+        "variable": "Items",
+        "style": {}
+      }
+    },
+    {
+      "id": 31,
+      "type": "text",
+      "x": 178.02855735625576,
+      "y": 1020.6390854164312,
+      "data": {
+        "text": "You grab your choice items."
+      }
+    },
+    {
+      "id": 32,
+      "type": "button",
+      "x": 180,
+      "y": 1150,
+      "data": {
+        "text": "Now back at the trapdoor you can drop in",
+        "choices": [
+          {
+            "label": "Drop in",
+            "text": ""
+          },
+          {
+            "label": "Drop out",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790963442837",
+        "style": {}
+      }
+    },
+    {
+      "id": 33,
+      "type": "text",
+      "x": 259.8085744737842,
+      "y": 1273.9792423991876,
+      "data": {
+        "text": "You drop out of college despite only having 2 weeks left in the year. Then drop into the crawl space."
+      }
+    },
+    {
+      "id": 34,
+      "type": "text",
+      "x": 145.9331475220544,
+      "y": 1399.6315939309948,
+      "data": {
+        "text": "You land in the crawl space"
+      }
+    },
+    {
+      "id": 35,
+      "type": "button",
+      "x": 142.35495125669829,
+      "y": 1520.6074079599045,
+      "data": {
+        "text": "Looking around with the light you see some interesting things. Some pipes on the ceiling, your house's water heater, and a pile of boxes with an old blanket tossed over them. What do you wanna check out?",
+        "choices": [
+          {
+            "label": "The boxes",
+            "text": ""
+          },
+          {
+            "label": "The water heater",
+            "text": ""
+          },
+          {
+            "label": "The pipes",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790963579659",
+        "style": {}
+      }
+    },
+    {
+      "id": 36,
+      "type": "button",
+      "x": 193.95834919323056,
+      "y": 1835.6498948782933,
+      "data": {
+        "text": "At the boxes you see an odd shape under the blanket. What do you do?",
+        "choices": [
+          {
+            "label": "Kick the blanket",
+            "text": ""
+          },
+          {
+            "label": "Run",
+            "text": ""
+          },
+          {
+            "label": "Scream",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790963662377",
+        "style": {}
+      }
+    },
+    {
+      "id": 37,
+      "type": "logic",
+      "x": 10,
+      "y": 1710,
+      "data": {
+        "variable": "Items",
+        "condition": "equals",
+        "value": "A flashlight and a lighter"
+      }
+    },
+    {
+      "id": 38,
+      "type": "button",
+      "x": -33.93390085771054,
+      "y": 1834.2709238728044,
+      "data": {
+        "text": "At the boxes you see an odd shape under the blanket. What do you do?",
+        "choices": [
+          {
+            "label": "Kick the blanket",
+            "text": ""
+          },
+          {
+            "label": "Run",
+            "text": ""
+          },
+          {
+            "label": "Scream",
+            "text": ""
+          },
+          {
+            "label": "Light the blanket ablaze",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790963662377",
+        "style": {}
+      }
+    },
+    {
+      "id": 39,
+      "type": "text",
+      "x": -17.791865237577014,
+      "y": 2096.9375463744705,
+      "data": {
+        "text": "You kick the blanket.",
+        "style": {}
+      }
+    },
+    {
+      "id": 40,
+      "type": "text",
+      "x": 171.4268752843982,
+      "y": 2096.9532612963544,
+      "data": {
+        "text": "You run."
+      }
+    },
+    {
+      "id": 41,
+      "type": "text",
+      "x": 358.47279280361454,
+      "y": 2096.964812435517,
+      "data": {
+        "text": "You scream."
+      }
+    },
+    {
+      "id": 42,
+      "type": "button",
+      "x": -30.86796552585001,
+      "y": 2286.225618666119,
+      "data": {
+        "text": "The blanket says ouch",
+        "choices": [
+          {
+            "label": "Keep kicking the blanket",
+            "text": ""
+          },
+          {
+            "label": "Run",
+            "text": ""
+          },
+          {
+            "label": "Scream",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790964079265",
+        "style": {}
+      }
+    },
+    {
+      "id": 43,
+      "type": "text",
+      "x": -164.74545820160748,
+      "y": 2686.4711902704503,
+      "data": {
+        "text": "The blanket stabs you in the leg. You die. Bad ending (1/{maxEnding}): Dead",
+        "style": {}
+      }
+    },
+    {
+      "id": 44,
+      "type": "button",
+      "x": -84.20088826432611,
+      "y": 2449.318885831438,
+      "data": {
+        "text": "The blanket slashes at your leg",
+        "choices": [
+          {
+            "label": "Dodge left",
+            "text": ""
+          },
+          {
+            "label": "Dodge right",
+            "text": ""
+          },
+          {
+            "label": "Break your own ankles",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790964251818",
+        "style": {}
+      }
+    },
+    {
+      "id": 45,
+      "type": "text",
+      "x": 465,
+      "y": 2865,
+      "data": {
+        "text": "You dodge so hard you break your own ankles. (There's a 1/100 chance you don't break ur ankles on that decision btw)",
+        "style": {}
+      }
+    },
+    {
+      "id": 46,
+      "type": "random",
+      "x": 210.9772639657975,
+      "y": 2687.93407722997,
+      "data": {
+        "outputs": [
+          {
+            "label": "Damn. Nice",
+            "chance": 1
+          },
+          {
+            "label": "Ur fucked",
+            "chance": 99
+          }
+        ],
+        "variable": "var_1790964325906"
+      }
+    },
+    {
+      "id": 47,
+      "type": "text",
+      "x": 95,
+      "y": 2865,
+      "data": {
+        "text": "You break your own ankles so hard it breaks the blankets ankles. The blanket eventually does kill you though.",
+        "style": {}
+      }
+    },
+    {
+      "id": 48,
+      "type": "text",
+      "x": 88.0982443052091,
+      "y": 2981.5972156806415,
+      "data": {
+        "text": "Secret Ending (2/{maxEnding}): Future NBA star here.",
+        "style": {}
+      }
+    },
+    {
+      "id": 49,
+      "type": "button",
+      "x": -392.68350262558977,
+      "y": 2687.159608211798,
+      "data": {
+        "text": "You dodge the slash barely",
+        "choices": [
+          {
+            "label": "Run",
+            "text": ""
+          },
+          {
+            "label": "Counter attack",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790964681133",
+        "style": {}
+      }
+    },
+    {
+      "id": 51,
+      "type": "button",
+      "x": -372.03868563146244,
+      "y": 2829.3328917194362,
+      "data": {
+        "text": "What attack do you perform?",
+        "choices": [
+          {
+            "label": "Stomp",
+            "text": ""
+          },
+          {
+            "label": "Elbow Dive",
+            "text": ""
+          },
+          {
+            "label": "Kamahamahe ",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790964772243",
+        "style": {}
+      }
+    },
+    {
+      "id": 52,
+      "type": "input",
+      "x": -308.48262328743465,
+      "y": 3034.0798735783733,
+      "data": {
+        "prompt": "Spell it.",
+        "variable": "userInput",
+        "style": {}
+      }
+    },
+    {
+      "id": 53,
+      "type": "logic",
+      "x": -338.07019972866965,
+      "y": 3149.852749514043,
+      "data": {
+        "variable": "userInput",
+        "condition": "equals",
+        "value": "Kamehameha"
+      }
+    },
+    {
+      "id": 54,
+      "type": "text",
+      "x": -75.74313082380388,
+      "y": 3323.1595945089607,
+      "data": {
+        "text": "You fail.",
+        "style": {}
+      }
+    },
+    {
+      "id": 55,
+      "type": "text",
+      "x": -434.67110136749034,
+      "y": 3324.5482217523004,
+      "data": {
+        "text": "Blue light fires from your hands and hits him. But wait! You never trained your ki so it doesn't do shit!",
+        "style": {}
+      }
+    },
+    {
+      "id": 57,
+      "type": "text",
+      "x": -649.3793388455488,
+      "y": 3235.7416060237847,
+      "data": {
+        "text": "You go all out just this once and smash the blankets ribcage"
+      }
+    },
+    {
+      "id": 58,
+      "type": "text",
+      "x": -561.5352211859482,
+      "y": 3410.5328906879586,
+      "data": {
+        "text": "You realize it was a guy."
+      }
+    },
+    {
+      "id": 59,
+      "type": "text",
+      "x": -563.465904524277,
+      "y": 3529.287743036778,
+      "data": {
+        "text": "You just killed someone."
+      }
+    },
+    {
+      "id": 60,
+      "type": "button",
+      "x": -564.4222590071804,
+      "y": 3649.024880110828,
+      "data": {
+        "text": "You need to hide the body",
+        "choices": [
+          {
+            "label": "Keep it wear it is",
+            "text": ""
+          },
+          {
+            "label": "Drag it out",
+            "text": ""
+          },
+          {
+            "label": "Turn yourself in",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790965355776",
+        "style": {}
+      }
+    },
+    {
+      "id": 61,
+      "type": "text",
+      "x": -645.5263405652785,
+      "y": 3839.214721315968,
+      "data": {
+        "text": "Just kidding! Its the modern day. Mass surveillance means there's already a camera owned by the government in your crawl space, they already know. You're going to jail. Oh the illusion of free choice.",
+        "style": {}
+      }
+    },
+    {
+      "id": 62,
+      "type": "button",
+      "x": -554.724937700688,
+      "y": 3963.762242469647,
+      "data": {
+        "text": "You're in the holding cell awaiting the trial",
+        "choices": [
+          {
+            "label": "Wait until the trial",
+            "text": ""
+          },
+          {
+            "label": "Try to escape",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790965448267",
+        "style": {}
+      }
+    },
+    {
+      "id": 64,
+      "type": "text",
+      "x": -850.1884098704486,
+      "y": 4111.458486535343,
+      "data": {
+        "text": "As you wait you read the documents of who your public defender is and who you're against. Lets see. Oh man, you got someone called Saul Goodman. He sounds like a professional."
+      }
+    },
+    {
+      "id": 66,
+      "type": "text",
+      "x": -838.6192197298137,
+      "y": 4234.134698712384,
+      "data": {
+        "text": "But the guy against you... his name looks familiar. Phoenix Wright. "
+      }
+    },
+    {
+      "id": 67,
+      "type": "button",
+      "x": -750.7732162344074,
+      "y": 4358.693917941296,
+      "data": {
+        "text": "Now in the courtroom, a comprehensive legal battle has been occurring for the last hour. You lost track of what was happening instantly, a battle between these two lawyers makes it feel like you and the guy you killed are side pieces in their legal battle. You keep hearing objections from Phoenix, even the judge seems to be lost on who's in the wrong and who's in the right. This Phoenix guy has been so convincing you almost agree you should get the death penalty. Finally the judge just says. You pick.",
+        "choices": [
+          {
+            "label": "Death",
+            "text": ""
+          },
+          {
+            "label": "Life in prison no parole",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790965859254",
+        "style": {}
+      }
+    },
+    {
+      "id": 68,
+      "type": "text",
+      "x": -1022.0820488869833,
+      "y": 4541.183449559496,
+      "data": {
+        "text": "Bad ending (3/{maxEnding}): Dude I would've too, no clue what was happening. Phoenix Wright. Objection!",
+        "style": {}
+      }
+    },
+    {
+      "id": 69,
+      "type": "text",
+      "x": -594.3389224973845,
+      "y": 4547.928789574203,
+      "data": {
+        "text": "You just take life in prison, even the judge just seems happy it's over. These two's battle was epic but in the end. Saul Goodman won."
+      }
+    },
+    {
+      "id": 70,
+      "type": "text",
+      "x": -617.4747097544215,
+      "y": 4662.819328627918,
+      "data": {
+        "text": "Good ending? (4/{maxEnding}): Saul Goodman. Did you know that you have rights?",
+        "style": {}
+      }
+    },
+    {
+      "id": 72,
+      "type": "button",
+      "x": -464.9825089937089,
+      "y": 4110.55949657345,
+      "data": {
+        "text": "You look around your cell. You notice the bars are a little rusted. You also see that higher up there's a glass window.",
+        "choices": [
+          {
+            "label": "Kick the bars",
+            "text": ""
+          },
+          {
+            "label": "Punch the glass window",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790966474382"
+      }
+    },
+    {
+      "id": 73,
+      "type": "text",
+      "x": -378.97971478073697,
+      "y": 4232.166121860838,
+      "data": {
+        "text": "It hurts your hand a lot and doesn't break. You sit around waiting for it to recover before the trial. In the meantime you decide to look at your information"
+      }
+    },
+    {
+      "id": 74,
+      "type": "text",
+      "x": -561.4583144445021,
+      "y": 4320.020051759864,
+      "data": {
+        "text": "You go all out just this 2nd time and break the bars. You've escaped and are now on the run."
+      }
+    },
+    {
+      "id": 75,
+      "type": "text",
+      "x": -499.7049708845404,
+      "y": 4429.164154452141,
+      "data": {
+        "text": "Good ending (5/{maxEnding}): You escaped!",
+        "style": {}
+      }
+    },
+    {
+      "id": 76,
+      "type": "text",
+      "x": 357.3775201830164,
+      "y": 2290.8681389501608,
+      "data": {
+        "text": "The blanket screams",
+        "style": {}
+      }
+    },
+    {
+      "id": 77,
+      "type": "text",
+      "x": 127.81982625304548,
+      "y": 2205.0617120170523,
+      "data": {
+        "text": "As you run you step in something wet",
+        "style": {}
+      }
+    },
+    {
+      "id": 78,
+      "type": "button",
+      "x": 165.8009145578664,
+      "y": 2426.621776008287,
+      "data": {
+        "text": "What do you do",
+        "choices": [
+          {
+            "label": "Keep running",
+            "text": ""
+          },
+          {
+            "label": "Check it out",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790967177927",
+        "style": {}
+      }
+    },
+    {
+      "id": 79,
+      "type": "text",
+      "x": 637.6524102427386,
+      "y": 578.3076795488239,
+      "data": {
+        "text": "You drop in and it's pitch black, you feel around, and feel pipes on the ceiling and a wall behind you, the only light is the trapdoor you came through. "
+      }
+    },
+    {
+      "id": 80,
+      "type": "button",
+      "x": 719.9652876694768,
+      "y": 707.9811417371764,
+      "data": {
+        "text": "What do you do",
+        "choices": [
+          {
+            "label": "Leave and get a flashlight",
+            "text": ""
+          },
+          {
+            "label": "Blindly charge further in",
+            "text": ""
+          },
+          {
+            "label": "Grab the pipes",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790971981743"
+      }
+    },
+    {
+      "id": 81,
+      "type": "text",
+      "x": 822.0833474922357,
+      "y": 1032.2018485700146,
+      "data": {
+        "text": "You put out your arms and feel as you slam into a wall"
+      }
+    },
+    {
+      "id": 82,
+      "type": "random",
+      "x": 722.1943387050682,
+      "y": 904.9771448394733,
+      "data": {
+        "outputs": [
+          {
+            "label": "Path 1",
+            "chance": 10
+          },
+          {
+            "label": "Path 2",
+            "chance": 90
+          }
+        ],
+        "variable": "var_1790972353722"
+      }
+    },
+    {
+      "id": 83,
+      "type": "text",
+      "x": 474.9694899652251,
+      "y": 1030.0880028846877,
+      "data": {
+        "text": "You slam head first into a wall and fall over feeling dizzy."
+      }
+    },
+    {
+      "id": 85,
+      "type": "button",
+      "x": 552.8477533500953,
+      "y": 1157.4089990443351,
+      "data": {
+        "text": "Take a nap",
+        "choices": [
+          {
+            "label": "Take a nap",
+            "text": ""
+          },
+          {
+            "label": "Fight through the pain",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790972494673"
+      }
+    },
+    {
+      "id": 87,
+      "type": "button",
+      "x": 627.110708626502,
+      "y": 1275.0449674043305,
+      "data": {
+        "text": "What do you use to fuel your fight",
+        "choices": [
+          {
+            "label": "The memory of you shitting your pants at your 16th birthday",
+            "text": ""
+          },
+          {
+            "label": "The memory of when you stood up to your bully",
+            "text": ""
+          }
+        ],
+        "variable": "memory1"
+      }
+    },
+    {
+      "id": 88,
+      "type": "button",
+      "x": 618.8888945624259,
+      "y": 1386.4745086013147,
+      "data": {
+        "text": "You still need more power!",
+        "choices": [
+          {
+            "label": "The memory of your girlfriend cheating on you with a disabled dog",
+            "text": ""
+          },
+          {
+            "label": "The memory of when you beat the largest guy in the gym at arm wrestling",
+            "text": ""
+          }
+        ],
+        "variable": "memory2"
+      }
+    },
+    {
+      "id": 89,
+      "type": "button",
+      "x": 720,
+      "y": 1600,
+      "data": {
+        "text": "You still need more power!",
+        "choices": [
+          {
+            "label": "The memory of the time you drank the blood of Jesus to save your girlfriend from damnation",
+            "text": ""
+          },
+          {
+            "label": "The memory of the time you forgot to wear pants or underwear to school",
+            "text": ""
+          }
+        ],
+        "variable": "memory3",
+        "style": {}
+      }
+    },
+    {
+      "id": 90,
+      "type": "logic",
+      "x": 477.79615311047604,
+      "y": 1781.2436069014502,
+      "data": {
+        "variable": "memory1",
+        "condition": "equals",
+        "value": "The memory of you shitting your pants at your 16th birthday"
+      }
+    },
+    {
+      "id": 91,
+      "type": "logic",
+      "x": 474.5824140494355,
+      "y": 1986.129628605559,
+      "data": {
+        "variable": "memory3",
+        "condition": "equals",
+        "value": "The memory of the time you forgot to wear pants or underwear to school"
+      }
+    },
+    {
+      "id": 92,
+      "type": "logic",
+      "x": 474.5203550516743,
+      "y": 1882.9748319720513,
+      "data": {
+        "variable": "memory2",
+        "condition": "equals",
+        "value": "The memory of your girlfriend cheating on you with a disabled dog"
+      }
+    },
+    {
+      "id": 93,
+      "type": "text",
+      "x": 552.2643646323727,
+      "y": 2095.5621140534063,
+      "data": {
+        "text": "Bad ending (6/{maxEnding}): Dead, you were embarrassed to death",
+        "style": {}
+      }
+    },
+    {
+      "id": 95,
+      "type": "text",
+      "x": 936.2018710614875,
+      "y": 2096.4321129584478,
+      "data": {
+        "text": "You manage to fight through the pain and get up"
+      }
+    },
+    {
+      "id": 96,
+      "type": "button",
+      "x": 905.6802830089317,
+      "y": 1152.3469581075876,
+      "data": {
+        "text": "Which direction do you go from the wall you slammed into?",
+        "choices": [
+          {
+            "label": "Left",
+            "text": ""
+          },
+          {
+            "label": "Right",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790973377654"
+      }
+    },
+    {
+      "id": 97,
+      "type": "text",
+      "x": 355,
+      "y": 1600,
+      "data": {
+        "text": "Bad ending (7/{maxEnding}): Dead (For context it wasn't ur head hitting the wall that killed you.)",
+        "style": {}
+      }
+    },
+    {
+      "id": 99,
+      "type": "button",
+      "x": 993.6586212439333,
+      "y": 1312.5553678175322,
+      "data": {
+        "text": "You feel some boxes and the edge of a blanket. What do you wanna do?",
+        "choices": [
+          {
+            "label": "Jump on it",
+            "text": ""
+          },
+          {
+            "label": "Yank the blanket",
+            "text": ""
+          },
+          {
+            "label": "Leave the crawl space and get a light",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790973560262"
+      }
+    },
+    {
+      "id": 100,
+      "type": "text",
+      "x": 1201.681974903329,
+      "y": 1473.2685138160211,
+      "data": {
+        "text": "You leave the crawl space"
+      }
+    },
+    {
+      "id": 101,
+      "type": "text",
+      "x": 855.1259133702652,
+      "y": 1474.1249893638294,
+      "data": {
+        "text": "Its low-key comfortable. That is until the blanket hugs around you."
+      }
+    },
+    {
+      "id": 102,
+      "type": "button",
+      "x": 932.2637692838795,
+      "y": 1594.7819924300875,
+      "data": {
+        "text": "",
+        "choices": [
+          {
+            "label": "Panic",
+            "text": ""
+          },
+          {
+            "label": "PANIC HARDER",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790974007231"
+      }
+    },
+    {
+      "id": 103,
+      "type": "text",
+      "x": 844.0617712372155,
+      "y": 1693.5415702494852,
+      "data": {
+        "text": "You panic super hard and sprint as fast as you can."
+      }
+    },
+    {
+      "id": 104,
+      "type": "button",
+      "x": 1355.699736260015,
+      "y": 1669.9791131300549,
+      "data": {
+        "text": "The blanket yanks back",
+        "choices": [
+          {
+            "label": "Yank harder",
+            "text": ""
+          },
+          {
+            "label": "Wank",
+            "text": "What"
+          }
+        ],
+        "variable": "var_1790974122939"
+      }
+    },
+    {
+      "id": 105,
+      "type": "input",
+      "x": 1394.338602435111,
+      "y": 1780.1330975617277,
+      "data": {
+        "prompt": "Error! User too aroused! Please input the follow characters to confirm mental stability. \"i am not a gooner\"",
+        "variable": "goonCheck"
+      }
+    },
+    {
+      "id": 106,
+      "type": "logic",
+      "x": 1415.657035936128,
+      "y": 1909.6444196874495,
+      "data": {
+        "variable": "goonCheck",
+        "condition": "equals",
+        "value": "i am not a gooner"
+      }
+    },
+    {
+      "id": 107,
+      "type": "text",
+      "x": 1275.4852798079355,
+      "y": 2097.6413097046798,
+      "data": {
+        "text": "You yank the blanket hard."
+      }
+    },
+    {
+      "id": 109,
+      "type": "text",
+      "x": 1187.6666789694198,
+      "y": 2214.7083425292417,
+      "data": {
+        "text": "As you yank, a knife comes flying and hits you square in the head. Bad ending (8/{maxEnding}): Dead",
+        "style": {}
+      }
+    },
+    {
+      "id": 110,
+      "type": "button",
+      "x": 1191.5593448344123,
+      "y": 1036.0144811467674,
+      "data": {
+        "text": "What do you do with the pipes",
+        "choices": [
+          {
+            "label": "Yank them",
+            "text": ""
+          },
+          {
+            "label": "Trying to climb on them",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790975174592"
+      }
+    },
+    {
+      "id": 111,
+      "type": "text",
+      "x": 1115.6780353406873,
+      "y": 1132.3337574350141,
+      "data": {
+        "text": "The pipes break under the weight and cover you in a smelly semi-solid."
+      }
+    },
+    {
+      "id": 112,
+      "type": "button",
+      "x": 1408.0950131531652,
+      "y": 1315.7200293717358,
+      "data": {
+        "text": "It's gushing fast, you can feel it pooling around your legs.",
+        "choices": [
+          {
+            "label": "Leave the crawl space",
+            "text": ""
+          },
+          {
+            "label": "Stay",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790975372254"
+      }
+    },
+    {
+      "id": 113,
+      "type": "text",
+      "x": 1399.6701765121616,
+      "y": 1471.8337911823046,
+      "data": {
+        "text": "You haul yourself out of the trapdoor, slipping on the stuff covering you, in the light you can see its brown."
+      }
+    },
+    {
+      "id": 114,
+      "type": "button",
+      "x": 1472.1451058177013,
+      "y": 1583.3346814671359,
+      "data": {
+        "text": "As you sit on the floor you have to make a decision",
+        "choices": [
+          {
+            "label": "Take a shower",
+            "text": ""
+          },
+          {
+            "label": "Close the trapdoor",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790975497516"
+      }
+    },
+    {
+      "id": 115,
+      "type": "text",
+      "x": 1583.7070939958367,
+      "y": 1780.253470878828,
+      "data": {
+        "text": "It takes you a while to shower all the gunk out of your hair and body. And by the end of your shower the water is running brown because the water boiler is flooded with poo now."
+      }
+    },
+    {
+      "id": 116,
+      "type": "text",
+      "x": 1693.5873407741892,
+      "y": 1909.7479175675626,
+      "data": {
+        "text": "When you come back the poo is flooding out of the trapdoor and cover your floors. You have to call a company to fix it and it takes them weeks and costs a lot."
+      }
+    },
+    {
+      "id": 117,
+      "type": "text",
+      "x": 1789.0375968035344,
+      "y": 2023.084387415954,
+      "data": {
+        "text": "Bad ending (9/{maxEnding}): Don't play with the poo pipes!",
+        "style": {}
+      }
+    },
+    {
+      "id": 118,
+      "type": "text",
+      "x": 1934.3914822654242,
+      "y": 1782.7155534020299,
+      "data": {
+        "text": "The closed trapdoor stops the poo but now your crawl space is full of poo and your water boiler is full of poo. The noises stop but the smell is just terrible. You have to pay a company a lot of money to fix it and clean up your house. It costs even more because the closed trapdoor caused a massive pressure buildup causing the poo to rocket out and blast the workers hazmat suits off."
+      }
+    },
+    {
+      "id": 119,
+      "type": "text",
+      "x": 1754.077232107297,
+      "y": 1471.8311911261112,
+      "data": {
+        "text": "The poo is really cold, then it starts feeling warm. You back up slowly as the poo continues flowing out."
+      }
+    },
+    {
+      "id": 120,
+      "type": "button",
+      "x": 1830.7339645015484,
+      "y": 1585.380401057223,
+      "data": {
+        "text": "What do you do?",
+        "choices": [
+          {
+            "label": "Wade through the poo in an attempt to escape",
+            "text": ""
+          },
+          {
+            "label": "Await your fate.",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790976181053"
+      }
+    },
+    {
+      "id": 121,
+      "type": "text",
+      "x": 2312.7379372404293,
+      "y": 1786.559138773965,
+      "data": {
+        "text": "You wait until it fills up with poo, you die horribly, drowning in poo.",
+        "style": {}
+      }
+    },
+    {
+      "id": 122,
+      "type": "text",
+      "x": 2290.0131391299487,
+      "y": 1681.721380444865,
+      "data": {
+        "text": "You wade through poo, as it goes to your ankles, your legs, thighs, chest, and eventually your head, it seems to be blocking the area. You can't escape."
+      }
+    },
+    {
+      "id": 123,
+      "type": "logic",
+      "x": 1143.7244819012135,
+      "y": 1222.7935322162916,
+      "data": {
+        "variable": "Items",
+        "condition": "equals",
+        "value": "A flashlight and a can of spray foam"
+      }
+    },
+    {
+      "id": 124,
+      "type": "button",
+      "x": 1206.5385250489014,
+      "y": 1314.2469569636294,
+      "data": {
+        "text": "You realize you can use the can of spray foam to stop it.",
+        "choices": [
+          {
+            "label": "Use it",
+            "text": ""
+          },
+          {
+            "label": "Don't use it",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790976726991"
+      }
+    },
+    {
+      "id": 125,
+      "type": "text",
+      "x": 2099.161430243213,
+      "y": 1473.922056997525,
+      "data": {
+        "text": "You use the spray foam to stop the poo flooding from the pipes!"
+      }
+    },
+    {
+      "id": 126,
+      "type": "text",
+      "x": 2092.3162976751782,
+      "y": 1584.3913642374996,
+      "data": {
+        "text": "Good Ending (10/{maxEnding}): You safely messed with the poo pipes!",
+        "style": {}
+      }
+    },
+    {
+      "id": 127,
+      "type": "text",
+      "x": 993.7059070853877,
+      "y": 579.3413058322354,
+      "data": {
+        "text": "As you move left along the wall you come to the water boiler. ",
+        "style": {}
+      }
+    },
+    {
+      "id": 128,
+      "type": "button",
+      "x": 931.4964548473887,
+      "y": 707.4828166592258,
+      "data": {
+        "text": "What do you do",
+        "choices": [
+          {
+            "label": "Punch it",
+            "text": ""
+          },
+          {
+            "label": "Have a snack",
+            "text": ""
+          }
+        ],
+        "variable": "var_1790977692024"
+      }
+    },
+    {
+      "id": 129,
+      "type": "input",
+      "x": 495,
+      "y": -145,
+      "data": {
+        "prompt": "What is your name?",
+        "variable": "name",
+        "style": {}
+      }
+    },
+    {
+      "id": 130,
+      "type": "logic",
+      "x": -340,
+      "y": 1710,
+      "data": {
+        "variable": "Items",
+        "condition": "equals",
+        "value": "A flashlight and a can of spray foam"
+      }
+    },
+    {
+      "id": 131,
+      "type": "button",
+      "x": -446.19525191661245,
+      "y": 1834.0612107047214,
+      "data": {
+        "text": "What do you do?",
+        "choices": [
+          {
+            "label": "Use spray foam to clog up the vent",
+            "text": ""
+          },
+          {
+            "label": "Punch it",
+            "text": ""
+          },
+          {
+            "label": "Eat a snack",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791221362325",
+        "style": {}
+      }
+    },
+    {
+      "id": 132,
+      "type": "text",
+      "x": 909.1042395016543,
+      "y": 817.6703329342774,
+      "data": {
+        "text": "You punch it",
+        "wait": 2500
+      }
+    },
+    {
+      "id": 135,
+      "type": "text",
+      "x": 912.733840737083,
+      "y": 920.4213678970553,
+      "data": {
+        "text": "Bad ending (11/{maxEnding}): Dead, don't punch things with explosive gas that get hot.",
+        "style": {}
+      }
+    },
+    {
+      "id": 136,
+      "type": "text",
+      "x": 1277.2330065742483,
+      "y": 922.87319472391,
+      "data": {
+        "text": "The cotton candy stuff around the water boiler feels kind of scratchy in your throat. Despite being {name} the throat goat.",
+        "style": {}
+      }
+    },
+    {
+      "id": 137,
+      "type": "logic",
+      "x": 1097.7897180107568,
+      "y": 813.681925071404,
+      "data": {
+        "variable": "name",
+        "condition": "notEquals",
+        "value": "damon"
+      }
+    },
+    {
+      "id": 138,
+      "type": "text",
+      "x": 1640.7553445373912,
+      "y": 923.6719833000986,
+      "data": {
+        "text": "The cotton candy stuff around the water boiler feels kind of scratchy in your throat."
+      }
+    },
+    {
+      "id": 140,
+      "type": "button",
+      "x": 1537.1042550743541,
+      "y": 1050.0261632854874,
+      "data": {
+        "text": "You start feeling sleepy",
+        "choices": [
+          {
+            "label": "Take a nap",
+            "text": ""
+          },
+          {
+            "label": "Get to the exit",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791226240431"
+      }
+    },
+    {
+      "id": 141,
+      "type": "text",
+      "x": 1507.416617590675,
+      "y": 1226.5882285320665,
+      "data": {
+        "text": "Bad ending (12/{maxEnding}): Dead, dad mentioned not to eat the cotton candy in the attic",
+        "style": {}
+      }
+    },
+    {
+      "id": 142,
+      "type": "button",
+      "x": 1880.0417010884564,
+      "y": 1226.6149543169195,
+      "data": {
+        "text": "You climb through the trapdoor",
+        "choices": [
+          {
+            "label": "Call 911",
+            "text": ""
+          },
+          {
+            "label": "Drink water",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791226561960"
+      }
+    },
+    {
+      "id": 146,
+      "type": "button",
+      "x": 1739.5402407544852,
+      "y": 1029.242802854117,
+      "data": {
+        "text": "What water will you drink!?",
+        "choices": [
+          {
+            "label": "Hot",
+            "text": "It doesn't heat up!"
+          },
+          {
+            "label": "Cold",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791227016805"
+      }
+    },
+    {
+      "id": 147,
+      "type": "text",
+      "x": 1743.398237354742,
+      "y": 1133.5076497202745,
+      "data": {
+        "text": "It doesn't help."
+      }
+    },
+    {
+      "id": 148,
+      "type": "button",
+      "x": 2446.875191291343,
+      "y": 1358.5580566193594,
+      "data": {
+        "text": "What do you tell the operators that you are?",
+        "choices": [
+          {
+            "label": "Dih",
+            "text": ""
+          },
+          {
+            "label": "Puh",
+            "text": ""
+          },
+          {
+            "label": "Basement cotton candy",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791227126574"
+      }
+    },
+    {
+      "id": 149,
+      "type": "text",
+      "x": 2461.07071389582,
+      "y": 1474.5352874094865,
+      "data": {
+        "text": "They hang up."
+      }
+    },
+    {
+      "id": 150,
+      "type": "text",
+      "x": 2654.520753830375,
+      "y": 1473.532858103003,
+      "data": {
+        "text": "They send cops to your place and send you to the hospital immediately. Luckily they managed to catch it in time and you made a full recovery. It cost a lot of money though."
+      }
+    },
+    {
+      "id": 151,
+      "type": "text",
+      "x": 2669.499944557094,
+      "y": 1588.4703681175242,
+      "data": {
+        "text": "Good ending (13/{maxEnding}): You survived the cotton candy!",
+        "style": {}
+      }
+    },
+    {
+      "id": 152,
+      "type": "button",
+      "x": -234.87006470750487,
+      "y": 1834.213613860345,
+      "data": {
+        "text": "What do you do?",
+        "choices": [
+          {
+            "label": "Punch it",
+            "text": ""
+          },
+          {
+            "label": "Eat a snack",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791221362325"
+      }
+    },
+    {
+      "id": 153,
+      "type": "text",
+      "x": -579.3749400946529,
+      "y": 1950.7163440951556,
+      "data": {
+        "text": "You hear a groaning noise from inside the machine. Then suddenly..",
+        "wait": 5000,
+        "style": {}
+      }
+    },
+    {
+      "id": 154,
+      "type": "text",
+      "x": -503.98233735598126,
+      "y": 2066.153362313586,
+      "data": {
+        "text": "BOOOOOOOM!!! It explodes"
+      }
+    },
+    {
+      "id": 155,
+      "type": "text",
+      "x": -574.8834851853736,
+      "y": 2178.5464261763123,
+      "data": {
+        "text": "Bad ending (14/{maxEnding}): Dead, it exhausts for a reason twin.",
+        "style": {}
+      }
+    },
+    {
+      "id": 156,
+      "type": "text",
+      "x": -165,
+      "y": 580,
+      "data": {
+        "text": "You open the trapdoor and drop a smoke bomb.",
+        "style": {}
+      }
+    },
+    {
+      "id": 157,
+      "type": "button",
+      "x": -95,
+      "y": 690,
+      "data": {
+        "text": "After a few minutes you hear screaming from the crawl space",
+        "choices": [
+          {
+            "label": "Wait for it to stop",
+            "text": ""
+          },
+          {
+            "label": "Go in and help him",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791234138706",
+        "style": {}
+      }
+    },
+    {
+      "id": 159,
+      "type": "text",
+      "x": -210,
+      "y": 835,
+      "data": {
+        "text": "Eventually the screaming stops. You never hear the noises again after that day. But you do notice a weird smell coming from the crawl space now. It gets so bad your neighbors call the police because it smells like a rotting corpse.",
+        "style": {}
+      }
+    },
+    {
+      "id": 160,
+      "type": "button",
+      "x": -125,
+      "y": 980,
+      "data": {
+        "text": "The cops show up",
+        "choices": [
+          {
+            "label": "Switch to police POV (No endings)",
+            "text": ""
+          },
+          {
+            "label": "Stay from your POV",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791235560215",
+        "style": {}
+      }
+    },
+    {
+      "id": 161,
+      "type": "text",
+      "x": -180,
+      "y": 1150,
+      "data": {
+        "text": "You lead the cops inside because they've already received a search warrant.",
+        "style": {}
+      }
+    },
+    {
+      "id": 162,
+      "type": "button",
+      "x": -96.8478632205586,
+      "y": 1272.991195716123,
+      "data": {
+        "text": "What do you tell them it was?",
+        "choices": [
+          {
+            "label": "Rats died",
+            "text": ""
+          },
+          {
+            "label": "I killed someone",
+            "text": ""
+          },
+          {
+            "label": "I haven't showered",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791236333395",
+        "style": {}
+      }
+    },
+    {
+      "id": 163,
+      "type": "text",
+      "x": -38.45830816707868,
+      "y": 1399.9374650883053,
+      "data": {
+        "text": "They arrest you."
+      }
+    },
+    {
+      "id": 164,
+      "type": "text",
+      "x": -422.91554577864855,
+      "y": 1398.870089949891,
+      "data": {
+        "text": "The cop seems suspicious, they've probably smelled a dead body before.",
+        "style": {}
+      }
+    },
+    {
+      "id": 165,
+      "type": "javascript",
+      "x": 490,
+      "y": 105,
+      "data": {
+        "code": "setVar(\"maxEnding\", 20)\nname=getVar(\"name\")\nsetVar(\"name\", name.toLowerCase())",
+        "ignoreUnconnected": true,
+        "wait": 0
+      }
+    },
+    {
+      "id": 168,
+      "type": "input",
+      "x": 80.81002061760276,
+      "y": -146.97316876398958,
+      "data": {
+        "prompt": "Enter your response:",
+        "variable": "maxEnding",
+        "style": {},
+        "ignoreUnconnected": true
+      }
+    },
+    {
+      "id": 170,
+      "type": "text",
+      "x": 375,
+      "y": 2545,
+      "data": {
+        "text": "It smells terrible, like human piss, you've smelled a lot of pee and this is like none of the animals you've smelled before.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 171,
+      "type": "button",
+      "x": 450,
+      "y": 2710,
+      "data": {
+        "text": "What do you do",
+        "choices": [
+          {
+            "label": "Keep running",
+            "text": ""
+          },
+          {
+            "label": "Go back and kick the blanket for peeing on your floor",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791388834407",
+        "style": {}
+      }
+    },
+    {
+      "id": 172,
+      "type": "text",
+      "x": 845,
+      "y": 2865,
+      "data": {
+        "text": "You keep running",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 173,
+      "type": "text",
+      "x": 760,
+      "y": 2975,
+      "data": {
+        "text": "You haul yourself up the trapdoor and call the cops.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 174,
+      "type": "text",
+      "x": 750,
+      "y": 3080,
+      "data": {
+        "text": "The cops come and find a guy in your basement. They arrest his ass and sentence him to death for being homeless. Good ending (16/{maxEnding}): Homelessness is a crime that cannot be left unpunished.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 175,
+      "type": "text",
+      "x": 725,
+      "y": 2400,
+      "data": {
+        "text": "You light the blanket ablaze and it starts screaming",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 176,
+      "type": "random",
+      "x": 485,
+      "y": 2180,
+      "data": {
+        "outputs": [
+          {
+            "label": "Path 1",
+            "chance": 30
+          },
+          {
+            "label": "Path 2",
+            "chance": 70
+          }
+        ],
+        "variable": "var_1791395691017"
+      }
+    },
+    {
+      "id": 177,
+      "type": "text",
+      "x": 375,
+      "y": 2400,
+      "data": {
+        "text": "You light the blanket ablaze and it starts creaming",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 179,
+      "type": "button",
+      "x": 720,
+      "y": 2545,
+      "data": {
+        "text": "What do you do?",
+        "choices": [
+          {
+            "label": "Reach through the flames and yank away the flaming blanket",
+            "text": ""
+          },
+          {
+            "label": "Leave it to die",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791395828824",
+        "style": {}
+      }
+    },
+    {
+      "id": 180,
+      "type": "logic",
+      "x": 695,
+      "y": 2655,
+      "data": {
+        "variable": "name",
+        "condition": "equals",
+        "value": "damon"
+      }
+    },
+    {
+      "id": 181,
+      "type": "text",
+      "x": 645,
+      "y": 2765,
+      "data": {
+        "text": "It was Verity! Just kidding it was-",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 183,
+      "type": "button",
+      "x": 880,
+      "y": 2765,
+      "data": {
+        "text": "You reveal a dirty homeless man",
+        "choices": [
+          {
+            "label": "Leave",
+            "text": ""
+          },
+          {
+            "label": "Help him",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791396138507",
+        "style": {}
+      }
+    },
+    {
+      "id": 184,
+      "type": "text",
+      "x": 1030,
+      "y": 2865,
+      "data": {
+        "text": "You leave it to die.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 185,
+      "type": "text",
+      "x": 1215,
+      "y": 2865,
+      "data": {
+        "text": "You help him out of the fire, he's very weak and looks malnourished.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 186,
+      "type": "button",
+      "x": 1120,
+      "y": 2975,
+      "data": {
+        "text": "You smell a burning smell a few hours later, when you check your room you smell a burning meat smell coming from the trapdoor",
+        "choices": [
+          {
+            "label": "Call the fire department",
+            "text": ""
+          },
+          {
+            "label": "Just wait",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791396396237",
+        "style": {}
+      }
+    },
+    {
+      "id": 187,
+      "type": "button",
+      "x": 1235,
+      "y": 3105,
+      "data": {
+        "text": "8 hours later you are standing in front of your burning house",
+        "choices": [
+          {
+            "label": "Call fire department",
+            "text": ""
+          },
+          {
+            "label": "Just wait",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791396501411",
+        "style": {}
+      }
+    },
+    {
+      "id": 188,
+      "type": "text",
+      "x": 1235,
+      "y": 3220,
+      "data": {
+        "text": "Turns out your neighbors called the fire department already.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 189,
+      "type": "text",
+      "x": 1235,
+      "y": 3330,
+      "data": {
+        "text": "Your house is done for, and they find a burned guy in the crawl space. Bad ending (17/{maxEnding}): I guess the fire department exists for a good reason.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 190,
+      "type": "text",
+      "x": 1005,
+      "y": 3415,
+      "data": {
+        "text": "Turns out your neighbors called the fire department already.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 191,
+      "type": "text",
+      "x": 1010,
+      "y": 3520,
+      "data": {
+        "text": "Your house is fine, but they find a burned guy in the crawl space. Good ending (18/{maxEnding}): Problem solved.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 192,
+      "type": "button",
+      "x": -335,
+      "y": 1520,
+      "data": {
+        "text": "What do you do",
+        "choices": [
+          {
+            "label": "Lead them to the basement",
+            "text": ""
+          },
+          {
+            "label": "Run for it",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791396901282",
+        "style": {}
+      }
+    },
+    {
+      "id": 194,
+      "type": "random",
+      "x": -525,
+      "y": 1685,
+      "data": {
+        "outputs": [
+          {
+            "label": "Path 1",
+            "chance": 80
+          },
+          {
+            "label": "Path 2",
+            "chance": 20
+          }
+        ],
+        "variable": "var_1791396937098"
+      }
+    },
+    {
+      "id": 195,
+      "type": "text",
+      "x": -800,
+      "y": 1835,
+      "data": {
+        "text": "You successfully get out of the house and run into your neighbor Khant's house to find him sitting on the bed with some girl you've never seen before. You're a little surprised since Khant was talking about making a choose your own adventure with this exact scenario where one option was to kill her.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 196,
+      "type": "text",
+      "x": -850,
+      "y": 2065,
+      "data": {
+        "text": "Good ending (15/{maxEnding}): Escaped the cops",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 197,
+      "type": "text",
+      "x": -985,
+      "y": 1835,
+      "data": {
+        "text": "They taze you.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 198,
+      "type": "text",
+      "x": -1230,
+      "y": 1835,
+      "data": {
+        "text": "You show them to the crawl space",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 199,
+      "type": "button",
+      "x": -1205,
+      "y": 1955,
+      "data": {
+        "text": "Now that they're inside, what do you do",
+        "choices": [
+          {
+            "label": "Shut it and drop a smoke bomb",
+            "text": ""
+          },
+          {
+            "label": "Shut it and push something heavy over it",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791397336532",
+        "style": {}
+      }
+    },
+    {
+      "id": 200,
+      "type": "text",
+      "x": -1550,
+      "y": 2065,
+      "data": {
+        "text": "You hear yelling from inside that stops after a few minutes. And you go about your day",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 201,
+      "type": "text",
+      "x": -1205,
+      "y": 2065,
+      "data": {
+        "text": "You shut it and push something heavy over it, after 30 minutes new police run in behind you. They called backup.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 202,
+      "type": "text",
+      "x": -560,
+      "y": 1150,
+      "data": {
+        "text": "You show the homeowner a search warrant and they lead you inside.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 203,
+      "type": "random",
+      "x": -605,
+      "y": 1255,
+      "data": {
+        "outputs": [
+          {
+            "label": "Path 1",
+            "chance": 33
+          },
+          {
+            "label": "Path 2",
+            "chance": 33
+          },
+          {
+            "label": "Path 3",
+            "chance": 33
+          }
+        ],
+        "variable": "var_1791397627411"
+      }
+    },
+    {
+      "id": 204,
+      "type": "text",
+      "x": -1370,
+      "y": 1525,
+      "data": {
+        "text": "They say rats died but you've smelled dead rats and dead bodies before, you know it isn't but don't say that.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 205,
+      "type": "text",
+      "x": -1005,
+      "y": 1525,
+      "data": {
+        "text": "The homeowner says he killed someone.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 206,
+      "type": "text",
+      "x": -715,
+      "y": 1525,
+      "data": {
+        "text": "The homeowner says he hadn't showered in a long time.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 207,
+      "type": "button",
+      "x": -960,
+      "y": 1635,
+      "data": {
+        "text": "Question text",
+        "choices": [
+          {
+            "label": "Arrest him",
+            "text": ""
+          },
+          {
+            "label": "Follow him to the crawl space",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791397941495",
+        "style": {}
+      }
+    },
+    {
+      "id": 208,
+      "type": "text",
+      "x": -985,
+      "y": 1745,
+      "data": {
+        "text": "You arrest him, the end",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 209,
+      "type": "text",
+      "x": -1555,
+      "y": 1835,
+      "data": {
+        "text": "You follow the home owner to the crawl space.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 211,
+      "type": "button",
+      "x": -870,
+      "y": 1940,
+      "data": {
+        "text": "Question text",
+        "choices": [
+          {
+            "label": "End here",
+            "text": "The end"
+          },
+          {
+            "label": "Go back to POV choice",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791398079860",
+        "style": {},
+        "ignoreUnconnected": true
+      }
+    },
+    {
+      "id": 212,
+      "type": "random",
+      "x": -1735,
+      "y": 2040,
+      "data": {
+        "outputs": [
+          {
+            "label": "Path 1",
+            "chance": 50
+          },
+          {
+            "label": "Path 2",
+            "chance": 50
+          }
+        ],
+        "variable": "var_1791398258546"
+      }
+    },
+    {
+      "id": 213,
+      "type": "text",
+      "x": -1855,
+      "y": 2195,
+      "data": {
+        "text": "The homeowner drops a smoke bomb that fills the room with smoke making it impossible to breath. You die, the end",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 214,
+      "type": "text",
+      "x": -1475,
+      "y": 2195,
+      "data": {
+        "text": "The homeowner shuts the trapdoor and you hear them push something over it, banging on it does nothing. So you call for backup and are eventually let out by your co-workers. The end.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 215,
+      "type": "text",
+      "x": -560,
+      "y": 835,
+      "data": {
+        "text": "After a few hours you hear scratching at the trap door. You never hear the noises again after that day. But you do notice a weird smell coming from the crawl space now. It gets so bad your neighbors call the police because it smells like a rotting corpse.",
+        "style": {}
+      }
+    },
+    {
+      "id": 216,
+      "type": "logic",
+      "x": 325,
+      "y": 5340,
+      "data": {
+        "variable": "name",
+        "condition": "equals",
+        "value": "null",
+        "wait": 5000,
+        "ignoreUnconnected": true
+      }
+    },
+    {
+      "id": 218,
+      "type": "text",
+      "x": 295,
+      "y": 5455,
+      "data": {
+        "text": "It's all choices from here.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 219,
+      "type": "button",
+      "x": 290,
+      "y": 5570,
+      "data": {
+        "text": "A figure stands in front of you.",
+        "choices": [
+          {
+            "label": "???",
+            "text": ""
+          },
+          {
+            "label": "???",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791399556094",
+        "style": {
+          "font": "system",
+          "color": "#222222",
+          "fontSize": "",
+          "fontWeight": "",
+          "textAlign": "",
+          "webFontUrl": ""
+        },
+        "wait": 3000,
+        "ignoreUnconnected": false,
+        "animation": "character",
+        "interval": 120
+      }
+    },
+    {
+      "id": 220,
+      "type": "text",
+      "x": 205,
+      "y": 5675,
+      "data": {
+        "text": "The figure reaches out and you find yourself capable of speaking and understanding it.",
+        "style": {},
+        "animation": "instant"
+      }
+    },
+    {
+      "id": 221,
+      "type": "button",
+      "x": 290,
+      "y": 5785,
+      "data": {
+        "text": "Who are you and why do you appear in my void?",
+        "choices": [
+          {
+            "label": "I am Null",
+            "text": ""
+          },
+          {
+            "label": "I define myself",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791399669760",
+        "style": {
+          "font": "system",
+          "color": "#222222",
+          "fontSize": "",
+          "fontWeight": "",
+          "textAlign": "",
+          "webFontUrl": ""
+        },
+        "animation": "character",
+        "interval": 80,
+        "wait": 3000
+      }
+    },
+    {
+      "id": 222,
+      "type": "input",
+      "x": 395,
+      "y": 5900,
+      "data": {
+        "prompt": "Then who?",
+        "variable": "voidName",
+        "style": {}
+      }
+    },
+    {
+      "id": 225,
+      "type": "button",
+      "x": 390,
+      "y": 6020,
+      "data": {
+        "text": "Only Null can get here, to define oneself after being Null is not possible inside this world and being Null is not possible outside this world.",
+        "choices": [
+          {
+            "label": "I am who I define",
+            "text": ""
+          },
+          {
+            "label": "I define who I am",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791399803998",
+        "style": {
+          "font": "system",
+          "color": "#222222",
+          "fontSize": "",
+          "fontWeight": "",
+          "textAlign": "",
+          "webFontUrl": ""
+        },
+        "animation": "character",
+        "interval": 70,
+        "wait": 4000
+      }
+    },
+    {
+      "id": 227,
+      "type": "button",
+      "x": 395,
+      "y": 6130,
+      "data": {
+        "text": "I define Null.",
+        "choices": [
+          {
+            "label": "I defined myself Null to enter",
+            "text": ""
+          },
+          {
+            "label": "I control the outside.",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791399901916",
+        "style": {
+          "font": "system",
+          "color": "#222222",
+          "fontSize": "",
+          "fontWeight": "",
+          "textAlign": "",
+          "webFontUrl": ""
+        },
+        "animation": "character",
+        "interval": 45
+      }
+    },
+    {
+      "id": 228,
+      "type": "button",
+      "x": 395,
+      "y": 6235,
+      "data": {
+        "text": "A foolish thought.",
+        "choices": [
+          {
+            "label": "Leave",
+            "text": ""
+          },
+          {
+            "label": "Leave",
+            "text": ""
+          }
+        ],
+        "variable": "var_1791399939730",
+        "style": {
+          "font": "system",
+          "color": "#222222",
+          "fontSize": "",
+          "fontWeight": "",
+          "textAlign": "",
+          "webFontUrl": ""
+        },
+        "animation": "character",
+        "interval": 45
+      }
+    },
+    {
+      "id": 229,
+      "type": "text",
+      "x": 345,
+      "y": 6340,
+      "data": {
+        "text": "Nothing fades to something to the end. Secret end (???/{maxEnding})",
+        "style": {},
+        "animation": "instant"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": 26,
+      "fromNode": 23,
+      "fromPort": 0,
+      "toNode": 24,
+      "toPort": 0
+    },
+    {
+      "id": 30,
+      "fromNode": 24,
+      "fromPort": 0,
+      "toNode": 26,
+      "toPort": 0
+    },
+    {
+      "id": 31,
+      "fromNode": 26,
+      "fromPort": 3,
+      "toNode": 27,
+      "toPort": 0
+    },
+    {
+      "id": 32,
+      "fromNode": 27,
+      "fromPort": 0,
+      "toNode": 28,
+      "toPort": 0
+    },
+    {
+      "id": 34,
+      "fromNode": 28,
+      "fromPort": 0,
+      "toNode": 30,
+      "toPort": 0
+    },
+    {
+      "id": 35,
+      "fromNode": 26,
+      "fromPort": 0,
+      "toNode": 31,
+      "toPort": 0
+    },
+    {
+      "id": 36,
+      "fromNode": 26,
+      "fromPort": 1,
+      "toNode": 31,
+      "toPort": 0
+    },
+    {
+      "id": 37,
+      "fromNode": 26,
+      "fromPort": 2,
+      "toNode": 31,
+      "toPort": 0
+    },
+    {
+      "id": 38,
+      "fromNode": 30,
+      "fromPort": 0,
+      "toNode": 31,
+      "toPort": 0
+    },
+    {
+      "id": 39,
+      "fromNode": 30,
+      "fromPort": 2,
+      "toNode": 31,
+      "toPort": 0
+    },
+    {
+      "id": 40,
+      "fromNode": 30,
+      "fromPort": 1,
+      "toNode": 31,
+      "toPort": 0
+    },
+    {
+      "id": 41,
+      "fromNode": 31,
+      "fromPort": 0,
+      "toNode": 32,
+      "toPort": 0
+    },
+    {
+      "id": 42,
+      "fromNode": 32,
+      "fromPort": 1,
+      "toNode": 33,
+      "toPort": 0
+    },
+    {
+      "id": 43,
+      "fromNode": 32,
+      "fromPort": 0,
+      "toNode": 34,
+      "toPort": 0
+    },
+    {
+      "id": 44,
+      "fromNode": 33,
+      "fromPort": 0,
+      "toNode": 34,
+      "toPort": 0
+    },
+    {
+      "id": 45,
+      "fromNode": 34,
+      "fromPort": 0,
+      "toNode": 35,
+      "toPort": 0
+    },
+    {
+      "id": 47,
+      "fromNode": 35,
+      "fromPort": 0,
+      "toNode": 37,
+      "toPort": 0
+    },
+    {
+      "id": 48,
+      "fromNode": 37,
+      "fromPort": 1,
+      "toNode": 36,
+      "toPort": 0
+    },
+    {
+      "id": 49,
+      "fromNode": 37,
+      "fromPort": 0,
+      "toNode": 38,
+      "toPort": 0
+    },
+    {
+      "id": 50,
+      "fromNode": 38,
+      "fromPort": 0,
+      "toNode": 39,
+      "toPort": 0
+    },
+    {
+      "id": 51,
+      "fromNode": 36,
+      "fromPort": 0,
+      "toNode": 39,
+      "toPort": 0
+    },
+    {
+      "id": 52,
+      "fromNode": 38,
+      "fromPort": 1,
+      "toNode": 40,
+      "toPort": 0
+    },
+    {
+      "id": 53,
+      "fromNode": 36,
+      "fromPort": 1,
+      "toNode": 40,
+      "toPort": 0
+    },
+    {
+      "id": 54,
+      "fromNode": 38,
+      "fromPort": 2,
+      "toNode": 41,
+      "toPort": 0
+    },
+    {
+      "id": 55,
+      "fromNode": 36,
+      "fromPort": 2,
+      "toNode": 41,
+      "toPort": 0
+    },
+    {
+      "id": 56,
+      "fromNode": 39,
+      "fromPort": 0,
+      "toNode": 42,
+      "toPort": 0
+    },
+    {
+      "id": 57,
+      "fromNode": 42,
+      "fromPort": 1,
+      "toNode": 40,
+      "toPort": 0
+    },
+    {
+      "id": 58,
+      "fromNode": 42,
+      "fromPort": 2,
+      "toNode": 41,
+      "toPort": 0
+    },
+    {
+      "id": 60,
+      "fromNode": 42,
+      "fromPort": 0,
+      "toNode": 44,
+      "toPort": 0
+    },
+    {
+      "id": 61,
+      "fromNode": 44,
+      "fromPort": 1,
+      "toNode": 43,
+      "toPort": 0
+    },
+    {
+      "id": 63,
+      "fromNode": 44,
+      "fromPort": 2,
+      "toNode": 46,
+      "toPort": 0
+    },
+    {
+      "id": 64,
+      "fromNode": 46,
+      "fromPort": 1,
+      "toNode": 45,
+      "toPort": 0
+    },
+    {
+      "id": 65,
+      "fromNode": 45,
+      "fromPort": 0,
+      "toNode": 43,
+      "toPort": 0
+    },
+    {
+      "id": 66,
+      "fromNode": 46,
+      "fromPort": 0,
+      "toNode": 47,
+      "toPort": 0
+    },
+    {
+      "id": 67,
+      "fromNode": 47,
+      "fromPort": 0,
+      "toNode": 48,
+      "toPort": 0
+    },
+    {
+      "id": 68,
+      "fromNode": 44,
+      "fromPort": 0,
+      "toNode": 49,
+      "toPort": 0
+    },
+    {
+      "id": 69,
+      "fromNode": 49,
+      "fromPort": 0,
+      "toNode": 40,
+      "toPort": 0
+    },
+    {
+      "id": 70,
+      "fromNode": 49,
+      "fromPort": 1,
+      "toNode": 51,
+      "toPort": 0
+    },
+    {
+      "id": 71,
+      "fromNode": 51,
+      "fromPort": 2,
+      "toNode": 52,
+      "toPort": 0
+    },
+    {
+      "id": 72,
+      "fromNode": 52,
+      "fromPort": 0,
+      "toNode": 53,
+      "toPort": 0
+    },
+    {
+      "id": 73,
+      "fromNode": 53,
+      "fromPort": 1,
+      "toNode": 54,
+      "toPort": 0
+    },
+    {
+      "id": 75,
+      "fromNode": 53,
+      "fromPort": 0,
+      "toNode": 55,
+      "toPort": 0
+    },
+    {
+      "id": 76,
+      "fromNode": 55,
+      "fromPort": 0,
+      "toNode": 43,
+      "toPort": 0
+    },
+    {
+      "id": 80,
+      "fromNode": 57,
+      "fromPort": 0,
+      "toNode": 58,
+      "toPort": 0
+    },
+    {
+      "id": 81,
+      "fromNode": 58,
+      "fromPort": 0,
+      "toNode": 59,
+      "toPort": 0
+    },
+    {
+      "id": 82,
+      "fromNode": 59,
+      "fromPort": 0,
+      "toNode": 60,
+      "toPort": 0
+    },
+    {
+      "id": 83,
+      "fromNode": 60,
+      "fromPort": 0,
+      "toNode": 61,
+      "toPort": 0
+    },
+    {
+      "id": 84,
+      "fromNode": 60,
+      "fromPort": 1,
+      "toNode": 61,
+      "toPort": 0
+    },
+    {
+      "id": 85,
+      "fromNode": 60,
+      "fromPort": 2,
+      "toNode": 61,
+      "toPort": 0
+    },
+    {
+      "id": 86,
+      "fromNode": 61,
+      "fromPort": 0,
+      "toNode": 62,
+      "toPort": 0
+    },
+    {
+      "id": 88,
+      "fromNode": 62,
+      "fromPort": 0,
+      "toNode": 64,
+      "toPort": 0
+    },
+    {
+      "id": 89,
+      "fromNode": 64,
+      "fromPort": 0,
+      "toNode": 66,
+      "toPort": 0
+    },
+    {
+      "id": 90,
+      "fromNode": 66,
+      "fromPort": 0,
+      "toNode": 67,
+      "toPort": 0
+    },
+    {
+      "id": 91,
+      "fromNode": 67,
+      "fromPort": 0,
+      "toNode": 68,
+      "toPort": 0
+    },
+    {
+      "id": 92,
+      "fromNode": 67,
+      "fromPort": 1,
+      "toNode": 69,
+      "toPort": 0
+    },
+    {
+      "id": 93,
+      "fromNode": 69,
+      "fromPort": 0,
+      "toNode": 70,
+      "toPort": 0
+    },
+    {
+      "id": 95,
+      "fromNode": 62,
+      "fromPort": 1,
+      "toNode": 72,
+      "toPort": 0
+    },
+    {
+      "id": 96,
+      "fromNode": 72,
+      "fromPort": 1,
+      "toNode": 73,
+      "toPort": 0
+    },
+    {
+      "id": 97,
+      "fromNode": 73,
+      "fromPort": 0,
+      "toNode": 64,
+      "toPort": 0
+    },
+    {
+      "id": 98,
+      "fromNode": 72,
+      "fromPort": 0,
+      "toNode": 74,
+      "toPort": 0
+    },
+    {
+      "id": 99,
+      "fromNode": 74,
+      "fromPort": 0,
+      "toNode": 75,
+      "toPort": 0
+    },
+    {
+      "id": 100,
+      "fromNode": 51,
+      "fromPort": 0,
+      "toNode": 57,
+      "toPort": 0
+    },
+    {
+      "id": 101,
+      "fromNode": 51,
+      "fromPort": 1,
+      "toNode": 57,
+      "toPort": 0
+    },
+    {
+      "id": 102,
+      "fromNode": 41,
+      "fromPort": 0,
+      "toNode": 76,
+      "toPort": 0
+    },
+    {
+      "id": 103,
+      "fromNode": 76,
+      "fromPort": 0,
+      "toNode": 44,
+      "toPort": 0
+    },
+    {
+      "id": 104,
+      "fromNode": 40,
+      "fromPort": 0,
+      "toNode": 77,
+      "toPort": 0
+    },
+    {
+      "id": 105,
+      "fromNode": 77,
+      "fromPort": 0,
+      "toNode": 78,
+      "toPort": 0
+    },
+    {
+      "id": 106,
+      "fromNode": 24,
+      "fromPort": 1,
+      "toNode": 79,
+      "toPort": 0
+    },
+    {
+      "id": 107,
+      "fromNode": 79,
+      "fromPort": 0,
+      "toNode": 80,
+      "toPort": 0
+    },
+    {
+      "id": 108,
+      "fromNode": 80,
+      "fromPort": 0,
+      "toNode": 26,
+      "toPort": 0
+    },
+    {
+      "id": 109,
+      "fromNode": 80,
+      "fromPort": 1,
+      "toNode": 82,
+      "toPort": 0
+    },
+    {
+      "id": 110,
+      "fromNode": 82,
+      "fromPort": 1,
+      "toNode": 81,
+      "toPort": 0
+    },
+    {
+      "id": 111,
+      "fromNode": 82,
+      "fromPort": 0,
+      "toNode": 83,
+      "toPort": 0
+    },
+    {
+      "id": 112,
+      "fromNode": 83,
+      "fromPort": 0,
+      "toNode": 85,
+      "toPort": 0
+    },
+    {
+      "id": 113,
+      "fromNode": 85,
+      "fromPort": 1,
+      "toNode": 87,
+      "toPort": 0
+    },
+    {
+      "id": 114,
+      "fromNode": 87,
+      "fromPort": 0,
+      "toNode": 88,
+      "toPort": 0
+    },
+    {
+      "id": 115,
+      "fromNode": 87,
+      "fromPort": 1,
+      "toNode": 88,
+      "toPort": 0
+    },
+    {
+      "id": 116,
+      "fromNode": 88,
+      "fromPort": 0,
+      "toNode": 89,
+      "toPort": 0
+    },
+    {
+      "id": 117,
+      "fromNode": 88,
+      "fromPort": 1,
+      "toNode": 89,
+      "toPort": 0
+    },
+    {
+      "id": 118,
+      "fromNode": 89,
+      "fromPort": 0,
+      "toNode": 90,
+      "toPort": 0
+    },
+    {
+      "id": 119,
+      "fromNode": 89,
+      "fromPort": 1,
+      "toNode": 90,
+      "toPort": 0
+    },
+    {
+      "id": 120,
+      "fromNode": 90,
+      "fromPort": 0,
+      "toNode": 92,
+      "toPort": 0
+    },
+    {
+      "id": 121,
+      "fromNode": 92,
+      "fromPort": 0,
+      "toNode": 91,
+      "toPort": 0
+    },
+    {
+      "id": 122,
+      "fromNode": 91,
+      "fromPort": 0,
+      "toNode": 93,
+      "toPort": 0
+    },
+    {
+      "id": 123,
+      "fromNode": 91,
+      "fromPort": 1,
+      "toNode": 95,
+      "toPort": 0
+    },
+    {
+      "id": 124,
+      "fromNode": 92,
+      "fromPort": 1,
+      "toNode": 95,
+      "toPort": 0
+    },
+    {
+      "id": 125,
+      "fromNode": 90,
+      "fromPort": 1,
+      "toNode": 95,
+      "toPort": 0
+    },
+    {
+      "id": 126,
+      "fromNode": 95,
+      "fromPort": 0,
+      "toNode": 26,
+      "toPort": 0
+    },
+    {
+      "id": 127,
+      "fromNode": 81,
+      "fromPort": 0,
+      "toNode": 96,
+      "toPort": 0
+    },
+    {
+      "id": 128,
+      "fromNode": 85,
+      "fromPort": 0,
+      "toNode": 97,
+      "toPort": 0
+    },
+    {
+      "id": 129,
+      "fromNode": 99,
+      "fromPort": 2,
+      "toNode": 100,
+      "toPort": 0
+    },
+    {
+      "id": 130,
+      "fromNode": 100,
+      "fromPort": 0,
+      "toNode": 26,
+      "toPort": 0
+    },
+    {
+      "id": 131,
+      "fromNode": 96,
+      "fromPort": 1,
+      "toNode": 99,
+      "toPort": 0
+    },
+    {
+      "id": 132,
+      "fromNode": 99,
+      "fromPort": 0,
+      "toNode": 101,
+      "toPort": 0
+    },
+    {
+      "id": 133,
+      "fromNode": 101,
+      "fromPort": 0,
+      "toNode": 102,
+      "toPort": 0
+    },
+    {
+      "id": 134,
+      "fromNode": 102,
+      "fromPort": 0,
+      "toNode": 103,
+      "toPort": 0
+    },
+    {
+      "id": 135,
+      "fromNode": 102,
+      "fromPort": 1,
+      "toNode": 103,
+      "toPort": 0
+    },
+    {
+      "id": 136,
+      "fromNode": 103,
+      "fromPort": 0,
+      "toNode": 100,
+      "toPort": 0
+    },
+    {
+      "id": 137,
+      "fromNode": 99,
+      "fromPort": 1,
+      "toNode": 104,
+      "toPort": 0
+    },
+    {
+      "id": 139,
+      "fromNode": 104,
+      "fromPort": 1,
+      "toNode": 105,
+      "toPort": 0
+    },
+    {
+      "id": 140,
+      "fromNode": 105,
+      "fromPort": 0,
+      "toNode": 106,
+      "toPort": 0
+    },
+    {
+      "id": 141,
+      "fromNode": 106,
+      "fromPort": 1,
+      "toNode": 105,
+      "toPort": 0
+    },
+    {
+      "id": 142,
+      "fromNode": 104,
+      "fromPort": 0,
+      "toNode": 107,
+      "toPort": 0
+    },
+    {
+      "id": 143,
+      "fromNode": 106,
+      "fromPort": 0,
+      "toNode": 107,
+      "toPort": 0
+    },
+    {
+      "id": 144,
+      "fromNode": 107,
+      "fromPort": 0,
+      "toNode": 109,
+      "toPort": 0
+    },
+    {
+      "id": 145,
+      "fromNode": 80,
+      "fromPort": 2,
+      "toNode": 110,
+      "toPort": 0
+    },
+    {
+      "id": 146,
+      "fromNode": 110,
+      "fromPort": 0,
+      "toNode": 111,
+      "toPort": 0
+    },
+    {
+      "id": 147,
+      "fromNode": 110,
+      "fromPort": 1,
+      "toNode": 111,
+      "toPort": 0
+    },
+    {
+      "id": 149,
+      "fromNode": 112,
+      "fromPort": 0,
+      "toNode": 113,
+      "toPort": 0
+    },
+    {
+      "id": 150,
+      "fromNode": 113,
+      "fromPort": 0,
+      "toNode": 114,
+      "toPort": 0
+    },
+    {
+      "id": 151,
+      "fromNode": 114,
+      "fromPort": 0,
+      "toNode": 115,
+      "toPort": 0
+    },
+    {
+      "id": 152,
+      "fromNode": 115,
+      "fromPort": 0,
+      "toNode": 116,
+      "toPort": 0
+    },
+    {
+      "id": 153,
+      "fromNode": 116,
+      "fromPort": 0,
+      "toNode": 117,
+      "toPort": 0
+    },
+    {
+      "id": 154,
+      "fromNode": 114,
+      "fromPort": 1,
+      "toNode": 118,
+      "toPort": 0
+    },
+    {
+      "id": 155,
+      "fromNode": 118,
+      "fromPort": 0,
+      "toNode": 117,
+      "toPort": 0
+    },
+    {
+      "id": 156,
+      "fromNode": 112,
+      "fromPort": 1,
+      "toNode": 119,
+      "toPort": 0
+    },
+    {
+      "id": 157,
+      "fromNode": 119,
+      "fromPort": 0,
+      "toNode": 120,
+      "toPort": 0
+    },
+    {
+      "id": 158,
+      "fromNode": 120,
+      "fromPort": 1,
+      "toNode": 121,
+      "toPort": 0
+    },
+    {
+      "id": 159,
+      "fromNode": 121,
+      "fromPort": 0,
+      "toNode": 117,
+      "toPort": 0
+    },
+    {
+      "id": 160,
+      "fromNode": 120,
+      "fromPort": 0,
+      "toNode": 122,
+      "toPort": 0
+    },
+    {
+      "id": 161,
+      "fromNode": 122,
+      "fromPort": 0,
+      "toNode": 121,
+      "toPort": 0
+    },
+    {
+      "id": 163,
+      "fromNode": 35,
+      "fromPort": 2,
+      "toNode": 110,
+      "toPort": 0
+    },
+    {
+      "id": 164,
+      "fromNode": 111,
+      "fromPort": 0,
+      "toNode": 123,
+      "toPort": 0
+    },
+    {
+      "id": 166,
+      "fromNode": 123,
+      "fromPort": 1,
+      "toNode": 112,
+      "toPort": 0
+    },
+    {
+      "id": 167,
+      "fromNode": 123,
+      "fromPort": 0,
+      "toNode": 124,
+      "toPort": 0
+    },
+    {
+      "id": 168,
+      "fromNode": 124,
+      "fromPort": 1,
+      "toNode": 112,
+      "toPort": 0
+    },
+    {
+      "id": 169,
+      "fromNode": 124,
+      "fromPort": 0,
+      "toNode": 125,
+      "toPort": 0
+    },
+    {
+      "id": 170,
+      "fromNode": 125,
+      "fromPort": 0,
+      "toNode": 126,
+      "toPort": 0
+    },
+    {
+      "id": 171,
+      "fromNode": 96,
+      "fromPort": 0,
+      "toNode": 127,
+      "toPort": 0
+    },
+    {
+      "id": 174,
+      "fromNode": 129,
+      "fromPort": 0,
+      "toNode": 2,
+      "toPort": 0
+    },
+    {
+      "id": 176,
+      "fromNode": 130,
+      "fromPort": 0,
+      "toNode": 131,
+      "toPort": 0
+    },
+    {
+      "id": 179,
+      "fromNode": 127,
+      "fromPort": 0,
+      "toNode": 128,
+      "toPort": 0
+    },
+    {
+      "id": 180,
+      "fromNode": 128,
+      "fromPort": 0,
+      "toNode": 132,
+      "toPort": 0
+    },
+    {
+      "id": 182,
+      "fromNode": 132,
+      "fromPort": 0,
+      "toNode": 135,
+      "toPort": 0
+    },
+    {
+      "id": 186,
+      "fromNode": 137,
+      "fromPort": 0,
+      "toNode": 136,
+      "toPort": 0
+    },
+    {
+      "id": 188,
+      "fromNode": 137,
+      "fromPort": 1,
+      "toNode": 138,
+      "toPort": 0
+    },
+    {
+      "id": 195,
+      "fromNode": 136,
+      "fromPort": 0,
+      "toNode": 140,
+      "toPort": 0
+    },
+    {
+      "id": 196,
+      "fromNode": 138,
+      "fromPort": 0,
+      "toNode": 140,
+      "toPort": 0
+    },
+    {
+      "id": 197,
+      "fromNode": 140,
+      "fromPort": 0,
+      "toNode": 141,
+      "toPort": 0
+    },
+    {
+      "id": 198,
+      "fromNode": 140,
+      "fromPort": 1,
+      "toNode": 142,
+      "toPort": 0
+    },
+    {
+      "id": 201,
+      "fromNode": 142,
+      "fromPort": 1,
+      "toNode": 146,
+      "toPort": 0
+    },
+    {
+      "id": 202,
+      "fromNode": 146,
+      "fromPort": 0,
+      "toNode": 147,
+      "toPort": 0
+    },
+    {
+      "id": 203,
+      "fromNode": 146,
+      "fromPort": 1,
+      "toNode": 147,
+      "toPort": 0
+    },
+    {
+      "id": 204,
+      "fromNode": 147,
+      "fromPort": 0,
+      "toNode": 141,
+      "toPort": 0
+    },
+    {
+      "id": 205,
+      "fromNode": 142,
+      "fromPort": 0,
+      "toNode": 148,
+      "toPort": 0
+    },
+    {
+      "id": 206,
+      "fromNode": 148,
+      "fromPort": 0,
+      "toNode": 149,
+      "toPort": 0
+    },
+    {
+      "id": 207,
+      "fromNode": 148,
+      "fromPort": 1,
+      "toNode": 149,
+      "toPort": 0
+    },
+    {
+      "id": 208,
+      "fromNode": 149,
+      "fromPort": 0,
+      "toNode": 141,
+      "toPort": 0
+    },
+    {
+      "id": 209,
+      "fromNode": 148,
+      "fromPort": 2,
+      "toNode": 150,
+      "toPort": 0
+    },
+    {
+      "id": 210,
+      "fromNode": 150,
+      "fromPort": 0,
+      "toNode": 151,
+      "toPort": 0
+    },
+    {
+      "id": 211,
+      "fromNode": 35,
+      "fromPort": 1,
+      "toNode": 130,
+      "toPort": 0
+    },
+    {
+      "id": 212,
+      "fromNode": 130,
+      "fromPort": 1,
+      "toNode": 152,
+      "toPort": 0
+    },
+    {
+      "id": 213,
+      "fromNode": 152,
+      "fromPort": 0,
+      "toNode": 132,
+      "toPort": 0
+    },
+    {
+      "id": 214,
+      "fromNode": 131,
+      "fromPort": 1,
+      "toNode": 132,
+      "toPort": 0
+    },
+    {
+      "id": 217,
+      "fromNode": 131,
+      "fromPort": 0,
+      "toNode": 153,
+      "toPort": 0
+    },
+    {
+      "id": 218,
+      "fromNode": 153,
+      "fromPort": 0,
+      "toNode": 154,
+      "toPort": 0
+    },
+    {
+      "id": 219,
+      "fromNode": 154,
+      "fromPort": 0,
+      "toNode": 155,
+      "toPort": 0
+    },
+    {
+      "id": 220,
+      "fromNode": 23,
+      "fromPort": 1,
+      "toNode": 156,
+      "toPort": 0
+    },
+    {
+      "id": 221,
+      "fromNode": 156,
+      "fromPort": 0,
+      "toNode": 157,
+      "toPort": 0
+    },
+    {
+      "id": 222,
+      "fromNode": 157,
+      "fromPort": 0,
+      "toNode": 159,
+      "toPort": 0
+    },
+    {
+      "id": 223,
+      "fromNode": 159,
+      "fromPort": 0,
+      "toNode": 160,
+      "toPort": 0
+    },
+    {
+      "id": 224,
+      "fromNode": 160,
+      "fromPort": 1,
+      "toNode": 161,
+      "toPort": 0
+    },
+    {
+      "id": 225,
+      "fromNode": 161,
+      "fromPort": 0,
+      "toNode": 162,
+      "toPort": 0
+    },
+    {
+      "id": 226,
+      "fromNode": 162,
+      "fromPort": 1,
+      "toNode": 163,
+      "toPort": 0
+    },
+    {
+      "id": 227,
+      "fromNode": 163,
+      "fromPort": 0,
+      "toNode": 62,
+      "toPort": 0
+    },
+    {
+      "id": 228,
+      "fromNode": 162,
+      "fromPort": 2,
+      "toNode": 164,
+      "toPort": 0
+    },
+    {
+      "id": 229,
+      "fromNode": 162,
+      "fromPort": 0,
+      "toNode": 164,
+      "toPort": 0
+    },
+    {
+      "id": 236,
+      "fromNode": 78,
+      "fromPort": 1,
+      "toNode": 170,
+      "toPort": 0
+    },
+    {
+      "id": 237,
+      "fromNode": 170,
+      "fromPort": 0,
+      "toNode": 171,
+      "toPort": 0
+    },
+    {
+      "id": 238,
+      "fromNode": 78,
+      "fromPort": 0,
+      "toNode": 172,
+      "toPort": 0
+    },
+    {
+      "id": 239,
+      "fromNode": 171,
+      "fromPort": 0,
+      "toNode": 172,
+      "toPort": 0
+    },
+    {
+      "id": 240,
+      "fromNode": 172,
+      "fromPort": 0,
+      "toNode": 173,
+      "toPort": 0
+    },
+    {
+      "id": 241,
+      "fromNode": 173,
+      "fromPort": 0,
+      "toNode": 174,
+      "toPort": 0
+    },
+    {
+      "id": 242,
+      "fromNode": 171,
+      "fromPort": 1,
+      "toNode": 39,
+      "toPort": 0
+    },
+    {
+      "id": 244,
+      "fromNode": 38,
+      "fromPort": 3,
+      "toNode": 176,
+      "toPort": 0
+    },
+    {
+      "id": 245,
+      "fromNode": 176,
+      "fromPort": 1,
+      "toNode": 175,
+      "toPort": 0
+    },
+    {
+      "id": 246,
+      "fromNode": 176,
+      "fromPort": 0,
+      "toNode": 177,
+      "toPort": 0
+    },
+    {
+      "id": 249,
+      "fromNode": 177,
+      "fromPort": 0,
+      "toNode": 179,
+      "toPort": 0
+    },
+    {
+      "id": 250,
+      "fromNode": 175,
+      "fromPort": 0,
+      "toNode": 179,
+      "toPort": 0
+    },
+    {
+      "id": 251,
+      "fromNode": 128,
+      "fromPort": 1,
+      "toNode": 137,
+      "toPort": 0
+    },
+    {
+      "id": 252,
+      "fromNode": 152,
+      "fromPort": 1,
+      "toNode": 137,
+      "toPort": 0
+    },
+    {
+      "id": 253,
+      "fromNode": 131,
+      "fromPort": 2,
+      "toNode": 137,
+      "toPort": 0
+    },
+    {
+      "id": 254,
+      "fromNode": 165,
+      "fromPort": 0,
+      "toNode": 23,
+      "toPort": 0
+    },
+    {
+      "id": 255,
+      "fromNode": 2,
+      "fromPort": 0,
+      "toNode": 165,
+      "toPort": 0
+    },
+    {
+      "id": 256,
+      "fromNode": 1,
+      "fromPort": 0,
+      "toNode": 129,
+      "toPort": 0
+    },
+    {
+      "id": 257,
+      "fromNode": 179,
+      "fromPort": 0,
+      "toNode": 180,
+      "toPort": 0
+    },
+    {
+      "id": 259,
+      "fromNode": 180,
+      "fromPort": 0,
+      "toNode": 181,
+      "toPort": 0
+    },
+    {
+      "id": 260,
+      "fromNode": 180,
+      "fromPort": 1,
+      "toNode": 183,
+      "toPort": 0
+    },
+    {
+      "id": 261,
+      "fromNode": 183,
+      "fromPort": 0,
+      "toNode": 184,
+      "toPort": 0
+    },
+    {
+      "id": 262,
+      "fromNode": 179,
+      "fromPort": 1,
+      "toNode": 184,
+      "toPort": 0
+    },
+    {
+      "id": 263,
+      "fromNode": 181,
+      "fromPort": 0,
+      "toNode": 183,
+      "toPort": 0
+    },
+    {
+      "id": 264,
+      "fromNode": 183,
+      "fromPort": 1,
+      "toNode": 185,
+      "toPort": 0
+    },
+    {
+      "id": 265,
+      "fromNode": 185,
+      "fromPort": 0,
+      "toNode": 173,
+      "toPort": 0
+    },
+    {
+      "id": 266,
+      "fromNode": 184,
+      "fromPort": 0,
+      "toNode": 186,
+      "toPort": 0
+    },
+    {
+      "id": 267,
+      "fromNode": 186,
+      "fromPort": 1,
+      "toNode": 187,
+      "toPort": 0
+    },
+    {
+      "id": 268,
+      "fromNode": 187,
+      "fromPort": 0,
+      "toNode": 188,
+      "toPort": 0
+    },
+    {
+      "id": 269,
+      "fromNode": 187,
+      "fromPort": 1,
+      "toNode": 188,
+      "toPort": 0
+    },
+    {
+      "id": 270,
+      "fromNode": 188,
+      "fromPort": 0,
+      "toNode": 189,
+      "toPort": 0
+    },
+    {
+      "id": 272,
+      "fromNode": 186,
+      "fromPort": 0,
+      "toNode": 190,
+      "toPort": 0
+    },
+    {
+      "id": 273,
+      "fromNode": 190,
+      "fromPort": 0,
+      "toNode": 191,
+      "toPort": 0
+    },
+    {
+      "id": 274,
+      "fromNode": 164,
+      "fromPort": 0,
+      "toNode": 192,
+      "toPort": 0
+    },
+    {
+      "id": 275,
+      "fromNode": 192,
+      "fromPort": 1,
+      "toNode": 194,
+      "toPort": 0
+    },
+    {
+      "id": 276,
+      "fromNode": 194,
+      "fromPort": 1,
+      "toNode": 195,
+      "toPort": 0
+    },
+    {
+      "id": 277,
+      "fromNode": 195,
+      "fromPort": 0,
+      "toNode": 196,
+      "toPort": 0
+    },
+    {
+      "id": 278,
+      "fromNode": 194,
+      "fromPort": 0,
+      "toNode": 197,
+      "toPort": 0
+    },
+    {
+      "id": 279,
+      "fromNode": 197,
+      "fromPort": 0,
+      "toNode": 62,
+      "toPort": 0
+    },
+    {
+      "id": 280,
+      "fromNode": 192,
+      "fromPort": 0,
+      "toNode": 198,
+      "toPort": 0
+    },
+    {
+      "id": 281,
+      "fromNode": 198,
+      "fromPort": 0,
+      "toNode": 199,
+      "toPort": 0
+    },
+    {
+      "id": 282,
+      "fromNode": 199,
+      "fromPort": 0,
+      "toNode": 200,
+      "toPort": 0
+    },
+    {
+      "id": 283,
+      "fromNode": 200,
+      "fromPort": 0,
+      "toNode": 159,
+      "toPort": 0
+    },
+    {
+      "id": 284,
+      "fromNode": 199,
+      "fromPort": 1,
+      "toNode": 201,
+      "toPort": 0
+    },
+    {
+      "id": 285,
+      "fromNode": 201,
+      "fromPort": 0,
+      "toNode": 197,
+      "toPort": 0
+    },
+    {
+      "id": 287,
+      "fromNode": 160,
+      "fromPort": 0,
+      "toNode": 202,
+      "toPort": 0
+    },
+    {
+      "id": 288,
+      "fromNode": 202,
+      "fromPort": 0,
+      "toNode": 203,
+      "toPort": 0
+    },
+    {
+      "id": 289,
+      "fromNode": 203,
+      "fromPort": 0,
+      "toNode": 204,
+      "toPort": 0
+    },
+    {
+      "id": 290,
+      "fromNode": 203,
+      "fromPort": 1,
+      "toNode": 205,
+      "toPort": 0
+    },
+    {
+      "id": 291,
+      "fromNode": 205,
+      "fromPort": 0,
+      "toNode": 207,
+      "toPort": 0
+    },
+    {
+      "id": 293,
+      "fromNode": 207,
+      "fromPort": 0,
+      "toNode": 208,
+      "toPort": 0
+    },
+    {
+      "id": 294,
+      "fromNode": 207,
+      "fromPort": 1,
+      "toNode": 209,
+      "toPort": 0
+    },
+    {
+      "id": 295,
+      "fromNode": 204,
+      "fromPort": 0,
+      "toNode": 209,
+      "toPort": 0
+    },
+    {
+      "id": 296,
+      "fromNode": 203,
+      "fromPort": 2,
+      "toNode": 206,
+      "toPort": 0
+    },
+    {
+      "id": 297,
+      "fromNode": 206,
+      "fromPort": 0,
+      "toNode": 209,
+      "toPort": 0
+    },
+    {
+      "id": 298,
+      "fromNode": 208,
+      "fromPort": 0,
+      "toNode": 211,
+      "toPort": 0
+    },
+    {
+      "id": 299,
+      "fromNode": 211,
+      "fromPort": 1,
+      "toNode": 160,
+      "toPort": 0
+    },
+    {
+      "id": 300,
+      "fromNode": 209,
+      "fromPort": 0,
+      "toNode": 212,
+      "toPort": 0
+    },
+    {
+      "id": 301,
+      "fromNode": 212,
+      "fromPort": 1,
+      "toNode": 214,
+      "toPort": 0
+    },
+    {
+      "id": 302,
+      "fromNode": 212,
+      "fromPort": 0,
+      "toNode": 213,
+      "toPort": 0
+    },
+    {
+      "id": 303,
+      "fromNode": 214,
+      "fromPort": 0,
+      "toNode": 211,
+      "toPort": 0
+    },
+    {
+      "id": 304,
+      "fromNode": 213,
+      "fromPort": 0,
+      "toNode": 211,
+      "toPort": 0
+    },
+    {
+      "id": 305,
+      "fromNode": 157,
+      "fromPort": 1,
+      "toNode": 173,
+      "toPort": 0
+    },
+    {
+      "id": 306,
+      "fromNode": 23,
+      "fromPort": 2,
+      "toNode": 215,
+      "toPort": 0
+    },
+    {
+      "id": 307,
+      "fromNode": 215,
+      "fromPort": 0,
+      "toNode": 160,
+      "toPort": 0
+    },
+    {
+      "id": 309,
+      "fromNode": 43,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 310,
+      "fromNode": 93,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 311,
+      "fromNode": 97,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 312,
+      "fromNode": 109,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 313,
+      "fromNode": 135,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 314,
+      "fromNode": 141,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 315,
+      "fromNode": 155,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 316,
+      "fromNode": 117,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 317,
+      "fromNode": 68,
+      "fromPort": 0,
+      "toNode": 216,
+      "toPort": 0
+    },
+    {
+      "id": 318,
+      "fromNode": 216,
+      "fromPort": 0,
+      "toNode": 218,
+      "toPort": 0
+    },
+    {
+      "id": 319,
+      "fromNode": 218,
+      "fromPort": 0,
+      "toNode": 219,
+      "toPort": 0
+    },
+    {
+      "id": 320,
+      "fromNode": 219,
+      "fromPort": 0,
+      "toNode": 220,
+      "toPort": 0
+    },
+    {
+      "id": 321,
+      "fromNode": 219,
+      "fromPort": 1,
+      "toNode": 220,
+      "toPort": 0
+    },
+    {
+      "id": 322,
+      "fromNode": 220,
+      "fromPort": 0,
+      "toNode": 221,
+      "toPort": 0
+    },
+    {
+      "id": 323,
+      "fromNode": 221,
+      "fromPort": 1,
+      "toNode": 222,
+      "toPort": 0
+    },
+    {
+      "id": 325,
+      "fromNode": 222,
+      "fromPort": 0,
+      "toNode": 225,
+      "toPort": 0
+    },
+    {
+      "id": 326,
+      "fromNode": 225,
+      "fromPort": 0,
+      "toNode": 227,
+      "toPort": 0
+    },
+    {
+      "id": 327,
+      "fromNode": 225,
+      "fromPort": 1,
+      "toNode": 227,
+      "toPort": 0
+    },
+    {
+      "id": 328,
+      "fromNode": 227,
+      "fromPort": 0,
+      "toNode": 228,
+      "toPort": 0
+    },
+    {
+      "id": 329,
+      "fromNode": 227,
+      "fromPort": 1,
+      "toNode": 228,
+      "toPort": 0
+    },
+    {
+      "id": 330,
+      "fromNode": 228,
+      "fromPort": 0,
+      "toNode": 229,
+      "toPort": 0
+    },
+    {
+      "id": 331,
+      "fromNode": 228,
+      "fromPort": 1,
+      "toNode": 229,
+      "toPort": 0
+    },
+    {
+      "id": 332,
+      "fromNode": 221,
+      "fromPort": 0,
+      "toNode": 227,
+      "toPort": 0
+    }
+  ],
+  "nextNodeId": 230,
+  "nextConnectionId": 333,
+  "settings": {
+    "enabled": true,
+    "defaultWait": 1000,
+    "animation": "instant",
+    "interval": 45,
+    "buttonLabel": "Choice",
+    "inputPrompt": "Enter your response:",
+    "defaultText": "Enter your text here...",
+    "defaultQuestion": "Question text",
+    "advanced": true,
+    "buttonTiming": false,
+    "highlightUnconnected": true,
+    "gridSnap": true,
+    "gridSize": 5,
+    "toolbarOverflow": "scroll",
+    "appearance": {
+      "pageBackground": "#2d2d2d",
+      "pageFont": "Arial, sans-serif",
+      "toolbarBackground": "#2d2d2d",
+      "toolbarText": "#ffffff",
+      "toolbarButton": "#007acc",
+      "toolbarHover": "#005a9e",
+      "toolbarSecondary": "#6f42c1",
+      "nodeBackground": "#2d2d2d",
+      "nodeBorder": "#007acc",
+      "nodeHighlight": "#ffa500",
+      "unconnectedHighlight": "#ff5b5b",
+      "nodeText": "#ffffff",
+      "nodeFont": "Arial, sans-serif"
+    },
+    "appearanceProfiles": {},
+    "toolbarOrder": [
+      "add-start",
+      "add-text",
+      "add-button",
+      "add-image",
+      "add-javascript",
+      "add-random",
+      "add-input",
+      "add-logic",
+      "export-html",
+      "preview",
+      "documentation",
+      "settings",
+      "save-json",
+      "load-json",
+      "export-text",
+      "export-html-text",
+      "import-text",
+      "clear",
+      "gemini",
+      "examples"
+    ]
+  },
+  "autoConnectEnabled": true
+}
