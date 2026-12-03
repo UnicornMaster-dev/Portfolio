@@ -909,13 +909,10 @@
             const outputCount = getOutputCount(node);
 
             // Adjust node height for button nodes with multiple outputs
-            if ((node.type === 'button' || node.type === 'timed-button') && outputCount > 1) {
+            if ((node.type === 'button' || node.type === 'timed-button' || node.type === 'random') && outputCount > 1) {
                 nodeEl.style.width = (180 + (outputCount - 1) * 12) + 'px';
             }
-            if (node.type === 'random' && outputCount > 1) {
-                const minHeight = 60 + (outputCount - 1) * 40;
-                nodeEl.style.minHeight = minHeight + 'px';
-            }
+            
 
             // Force reflow to get accurate height
             const actualHeight = nodeEl.offsetHeight;
@@ -1016,12 +1013,9 @@
             // Get output count first
             const outputCount = getOutputCount(node);
 
-            // Adjust node height for button nodes with multiple outputs
-            if ((node.type === 'button' || node.type === 'timed-button') && outputCount > 1) {
+            // Adjust node width for button nodes with multiple outputs
+            if ((node.type === 'button' || node.type === 'timed-button' || node.type === 'random') && outputCount > 1) {
                 nodeEl.style.width = (180 + (outputCount - 1) * 12) + 'px';
-            } else if (node.type === 'random' && outputCount > 1) {
-                const minHeight = 60 + (outputCount - 1) * 40;
-                nodeEl.style.minHeight = minHeight + 'px';
             } else {
                 nodeEl.style.width = '';
                 nodeEl.style.minHeight = '';
