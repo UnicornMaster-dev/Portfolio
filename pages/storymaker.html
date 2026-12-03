@@ -120,6 +120,7 @@
             box-shadow: 0 0 10px color-mix(in srgb, var(--node-highlight, #ffa500) 50%, transparent);
         }
         .node.unconnected-output { border-color:var(--unconnected-highlight, #ff5b5b); box-shadow:0 0 0 2px var(--unconnected-highlight, #ff5b5b); }
+        .node.unconnected-output.selected { border-color:var(--node-highlight, #ffa500); box-shadow:0 0 10px color-mix(in srgb, var(--node-highlight, #ffa500) 50%, transparent); }
         .node.find-hit { border-color:#ffe066; box-shadow:0 0 0 3px rgba(255,224,102,.55); }
         .node-content mark.find-match { background:#ffe066; color:#111; border-radius:2px; }
 
@@ -320,7 +321,14 @@
             overflow-y: auto;
             transition: left 0.3s;
             z-index: 999;
+            scrollbar-color: var(--settings-scrollbar-thumb, #007acc) var(--settings-scrollbar-track, #1e1e1e);
+            scrollbar-width: auto;
         }
+
+        #properties-panel::-webkit-scrollbar { width:12px; }
+        #properties-panel::-webkit-scrollbar-track { background:var(--settings-scrollbar-track, #1e1e1e); }
+        #properties-panel::-webkit-scrollbar-thumb { background:var(--settings-scrollbar-thumb, #007acc); border:3px solid var(--settings-scrollbar-track, #1e1e1e); border-radius:8px; }
+        #properties-panel::-webkit-scrollbar-thumb:hover { background:var(--settings-scrollbar-hover, #005a9e); }
 
         #properties-panel.open {
             left: 0;
@@ -382,6 +390,17 @@
             margin-bottom: 10px;
             border-radius: 4px;
             border: 1px solid #444;
+        }
+        .choice-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; }
+        .choice-condition { border-left:2px solid #6f42c1; padding-left:8px; margin-top:8px; }
+        .choice-condition .property-group { margin-bottom:8px; }
+        .choice-condition .property-label { margin-bottom:3px; }
+        .settings-section:hover { border-top-color:#4db8ff; box-shadow:0 -1px 0 #4db8ff; }
+        .toolbar-order-row { padding:4px; border:1px solid transparent; border-radius:4px; }
+        .toolbar-order-row:hover, .toolbar-order-row:focus-within { border-color:#4db8ff; background:rgba(77,184,255,.08); }
+        .simple-window button:hover, .simple-window input:hover, .simple-window select:hover, .simple-window textarea:hover,
+        .simple-window button:focus-visible, .simple-window input:focus-visible, .simple-window select:focus-visible, .simple-window textarea:focus-visible {
+            outline:2px solid #4db8ff; outline-offset:1px;
         }
 
         .zoom-controls {
@@ -773,6 +792,7 @@
                 cancelNodeDrag();
                 return;
             }
+            const nearestVariable = type === 'logic' ? findNearestVariableNode(x, y) : '';
             const node = {
                 id: nextNodeId++,
                 type: type,
@@ -780,9 +800,25 @@
                 y: snapCanvasValue(y),
                 data: getDefaultNodeData(type)
             };
+            if (type === 'logic' && nearestVariable) node.data.variable = nearestVariable;
 
             nodes.push(node);
             renderNode(node);
+        }
+
+        function findNearestVariableNode(x, y) {
+            let nearest = null;
+            let distance = Infinity;
+            nodes.forEach(candidate => {
+                if (candidate.type === 'logic') return;
+                const variable = String(candidate.data?.variable || '').trim();
+                if (!variable) return;
+                const dx = (candidate.x + 90) - x;
+                const dy = (candidate.y + 45) - y;
+                const currentDistance = dx * dx + dy * dy;
+                if (currentDistance < distance) { distance = currentDistance; nearest = variable; }
+            });
+            return nearest;
         }
 
         function cancelNodeDrag() {
@@ -803,8 +839,8 @@
                     return {
                         text: storySettings.defaultQuestion,
                         choices: [
-                            { label: storySettings.buttonLabel + ' 1', text: '' },
-                            { label: storySettings.buttonLabel + ' 2', text: '' }
+                            { label: storySettings.buttonLabel + ' 1', text: '', condition: null },
+                            { label: storySettings.buttonLabel + ' 2', text: '', condition: null }
                         ],
                         variable: 'var_' + Date.now()
                     };
@@ -812,8 +848,8 @@
                     return {
                         text: storySettings.defaultQuestion,
                         choices: [
-                            { label: storySettings.buttonLabel + ' 1', text: '' },
-                            { label: storySettings.buttonLabel + ' 2', text: '' }
+                            { label: storySettings.buttonLabel + ' 1', text: '', condition: null },
+                            { label: storySettings.buttonLabel + ' 2', text: '', condition: null }
                         ],
                         variable: 'var_' + Date.now(),
                         timeout: 5000
@@ -880,9 +916,11 @@
             }
 
             // Node interactions
+            let nodePressWasSelected = false;
             nodeEl.addEventListener('mousedown', (e) => {
                 if (e.target.classList.contains('node-port')) return;
                 if (e.shiftKey) return;
+                nodePressWasSelected = selectedNodes.includes(node) && selectedNode === node;
                 if (e.ctrlKey || e.metaKey) selectNode(node, true);
                 startDragging(e, node);
             });
@@ -891,9 +929,15 @@
                 if (e.target.classList.contains('node-port')) return;
                 if (e.shiftKey || e.ctrlKey || e.metaKey) {
                     selectNode(node, true);
+                } else if (nodePressWasSelected && !nodeWasDragged) {
+                    // Keep the properties panel open, but stop editing the
+                    // field that had focus before the node was clicked.
+                    if (propertiesPanel.contains(document.activeElement)) document.activeElement.blur();
+                    selectNode(node);
                 } else {
                     selectNode(node);
                 }
+                nodePressWasSelected = false;
             });
 
             nodeEl.addEventListener('contextmenu', (e) => {
@@ -2009,7 +2053,15 @@
 
         let textTransferMode = 'export';
         function getProjectData() {
-            return { nodes, connections, nextNodeId, nextConnectionId, settings: { ...storySettings }, autoConnectEnabled };
+            return { nodes, connections, nextNodeId, nextConnectionId, camera: { panX, panY, scale }, settings: { ...storySettings }, autoConnectEnabled };
+        }
+        function restoreCamera(project) {
+            const camera = project && project.camera;
+            if (!camera) return;
+            panX = Number.isFinite(Number(camera.panX)) ? Number(camera.panX) : panX;
+            panY = Number.isFinite(Number(camera.panY)) ? Number(camera.panY) : panY;
+            scale = Number.isFinite(Number(camera.scale)) ? Math.max(0.1, Math.min(3, Number(camera.scale))) : scale;
+            updateCanvasTransform();
         }
         function restoreProjectSettings(project) {
             if (project.settings) Object.assign(storySettings, project.settings);
@@ -2051,6 +2103,7 @@
                 pushUndoState();
                 nodes = project.nodes; connections = project.connections;
                 restoreProjectSettings(project);
+                restoreCamera(project);
                 nextNodeId = project.nextNodeId || Math.max(0, ...nodes.map(node => Number(node.id) || 0)) + 1;
                 nextConnectionId = project.nextConnectionId || Math.max(0, ...connections.map(connection => Number(connection.id) || 0)) + 1;
                 canvas.querySelectorAll('.node').forEach(node => node.remove());
@@ -2104,7 +2157,7 @@
                     const rawChoices = Array.isArray(sourceData.buttons) ? sourceData.buttons :
                         Array.isArray(sourceData.choices) ? sourceData.choices : data.choices;
                     data.choices = rawChoices.map((choice, index) =>
-                        typeof choice === 'string' ? { label: choice, text: '' } : { label: choice.label || `Choice ${index + 1}`, text: choice.text || '' }
+                        typeof choice === 'string' ? { label: choice, text: '', condition: null } : { ...choice, label: choice.label || `Choice ${index + 1}`, text: choice.text || '' }
                     );
                 }
                 if (source.type === 'random') {
@@ -2304,6 +2357,58 @@
             inputs.forEach(input => input.onchange = update); container.appendChild(group);
         }
 
+        function renderChoiceCondition(choice, node, choiceDiv) {
+            const condition = choice.condition;
+            if (!condition) return;
+            condition.compareValues = Array.isArray(condition.compareValues) ? condition.compareValues : [];
+            const section = document.createElement('div');
+            section.className = 'choice-condition';
+            const values = () => condition.condition === 'or' ? (condition.compareValues.length ? condition.compareValues : [condition.value || '']) : [condition.value || ''];
+            const valueGroup = document.createElement('div');
+            valueGroup.className = 'property-group';
+            const renderValues = () => {
+                valueGroup.innerHTML = '';
+                const source = nodes.find(candidate =>
+                    (candidate.type === 'button' || candidate.type === 'timed-button') &&
+                    String(candidate.data.variable || '').trim() === String(condition.variable || '').trim()
+                );
+                const label = document.createElement('label'); label.className = 'property-label';
+                label.textContent = condition.condition === 'or' ? 'Compare Values (OR)' : 'Compare Value';
+                valueGroup.appendChild(label);
+                values().forEach((value, index) => {
+                    const input = source ? document.createElement('select') : document.createElement('input');
+                    input.className = 'property-input';
+                    if (source) {
+                        input.innerHTML = source.data.choices.map(choice => `<option value="${escapeEditorHtml(choice.label)}">${escapeEditorHtml(choice.label)}</option>`).join('');
+                    }
+                    input.value = value;
+                    input.onchange = input.oninput = e => { if (condition.condition === 'or') condition.compareValues[index] = e.target.value; else condition.value = e.target.value; };
+                    valueGroup.appendChild(input);
+                    if (condition.condition === 'or' && values().length > 1) {
+                        const remove = document.createElement('button'); remove.className = 'btn-small btn-remove'; remove.textContent = 'Remove';
+                        remove.onclick = () => { condition.compareValues.splice(index, 1); renderValues(); };
+                        valueGroup.appendChild(remove);
+                    }
+                });
+                if (condition.condition === 'or') {
+                    const add = document.createElement('button'); add.className = 'btn-small'; add.textContent = '+ Add Compare Value';
+                    add.onclick = () => { condition.compareValues.push(''); renderValues(); };
+                    valueGroup.appendChild(add);
+                }
+            };
+            const variableLabel = document.createElement('label'); variableLabel.className = 'property-label'; variableLabel.textContent = 'Variable Name';
+            const variableInput = document.createElement('input'); variableInput.className = 'property-input'; variableInput.value = condition.variable || node.data.variable || ''; variableInput.placeholder = 'variableName';
+            variableInput.oninput = e => { condition.variable = e.target.value; };
+            const conditionLabel = document.createElement('label'); conditionLabel.className = 'property-label'; conditionLabel.style.marginTop = '6px'; conditionLabel.textContent = 'Condition';
+            const conditionSelect = document.createElement('select'); conditionSelect.className = 'property-input';
+            conditionSelect.innerHTML = '<option value="equals">Equals</option><option value="notEquals">Not Equals</option><option value="contains">Contains</option><option value="greaterThan">Greater Than</option><option value="lessThan">Less Than</option><option value="or">OR (equals any value)</option>';
+            conditionSelect.value = condition.condition || 'equals';
+            conditionSelect.onchange = e => { condition.condition = e.target.value; if (condition.condition === 'or' && !condition.compareValues.length) condition.compareValues = [condition.value || '']; renderValues(); };
+            section.append(variableLabel, variableInput, conditionLabel, conditionSelect, valueGroup);
+            choiceDiv.appendChild(section);
+            renderValues();
+        }
+
         function showButtonProperties(node, container) {
             // Question text
             const textGroup = document.createElement('div');
@@ -2402,6 +2507,21 @@
                     choiceDiv.appendChild(timingInput);
                 }
 
+                if (choice.condition) renderChoiceCondition(choice, node, choiceDiv);
+
+                const actions = document.createElement('div');
+                actions.className = 'choice-actions';
+                const conditionLabel = document.createElement('label');
+                conditionLabel.className = 'property-checkbox';
+                conditionLabel.title = 'Only show this choice when its condition is true';
+                const conditionToggle = document.createElement('input');
+                conditionToggle.type = 'checkbox'; conditionToggle.checked = !!choice.condition;
+                conditionToggle.onchange = () => {
+                    choice.condition = conditionToggle.checked ? { variable: node.data.variable || '', condition: 'equals', value: '', compareValues: [] } : null;
+                    updateNodeDisplay(node); showProperties(node);
+                };
+                conditionLabel.append(conditionToggle, document.createTextNode(' Condition'));
+                actions.appendChild(conditionLabel);
                 if (node.data.choices.length > 1) {
                     const removeBtn = document.createElement('button');
                     removeBtn.className = 'btn-small btn-remove';
@@ -2411,8 +2531,9 @@
                         updateNodeDisplay(node);
                         showProperties(node);
                     };
-                    choiceDiv.appendChild(removeBtn);
+                    actions.appendChild(removeBtn);
                 }
+                choiceDiv.appendChild(actions);
 
                 container.appendChild(choiceDiv);
             });
@@ -2423,7 +2544,7 @@
                 addBtn.textContent = '+ Add Choice';
                 addBtn.style.width = '100%';
                 addBtn.onclick = () => {
-                    node.data.choices.push({ label: `Choice ${node.data.choices.length + 1}`, text: '' });
+                    node.data.choices.push({ label: `Choice ${node.data.choices.length + 1}`, text: '', condition: null });
                     updateNodeDisplay(node);
                     showProperties(node);
                 };
@@ -3129,11 +3250,29 @@
             }
         }
         
+        function choiceConditionIsMet(choice) {
+            const condition = choice && choice.condition;
+            if (!condition) return true;
+            const variableValue = getVar(condition.variable || '');
+            const values = condition.condition === 'or' && Array.isArray(condition.compareValues) && condition.compareValues.length ? condition.compareValues : [condition.value || ''];
+            return values.some(compareValue => {
+                compareValue = interpolate(compareValue);
+                switch (condition.condition) {
+                    case 'notEquals': return String(variableValue) !== String(compareValue);
+                    case 'contains': return String(variableValue).includes(String(compareValue));
+                    case 'greaterThan': return parseFloat(variableValue) > parseFloat(compareValue);
+                    case 'lessThan': return parseFloat(variableValue) < parseFloat(compareValue);
+                    default: return String(variableValue) === String(compareValue);
+                }
+            });
+        }
+
         function handleButton(node) {
             let content = '<div class="message-content"' + textStyle(node) + '>' + revealText(node.data.text, node) + '</div>';
             content += '<div class="choices">';
             
             node.data.choices.forEach((choice, index) => {
+                if (!choiceConditionIsMet(choice)) return;
                 const escapedLabel = escapeHtml(interpolate(choice.label)).replace(/'/g, "\\\\'");
                 content += '<button class="choice-btn" onclick="selectChoice(' + node.id + ', ' + index + ', \\'' + escapedLabel + '\\')">' + escapeHtml(choice.label) + '</button>';
             });
@@ -3143,7 +3282,7 @@
             if (storySettings.buttonTiming) {
                 const message = document.querySelector('#chat-messages .message:last-child');
                 if (message) message.querySelectorAll('.choice-btn').forEach((button, index) => {
-                    const delay = Number(node.data.choices[index].appearDelay) || 0;
+                    const delay = Number(node.data.choices.filter(choiceConditionIsMet)[index]?.appearDelay) || 0;
                     button.style.opacity = '0';
                     button.style.pointerEvents = 'none';
                     setTimeout(() => { button.style.opacity = '1'; button.style.pointerEvents = 'auto'; }, delay);
@@ -3155,7 +3294,7 @@
             const timeout = Number.isFinite(Number(node.data.timeout)) ? Math.max(0, Number(node.data.timeout)) : 5000;
             let content = '<div class="message-content"' + textStyle(node) + '>' + revealText(node.data.text, node) + '</div><div class="timed-countdown" role="status">Time remaining: <span>--</span></div><div class="choices">';
             node.data.choices.forEach((choice, index) => {
-                content += '<button class="choice-btn" onclick="selectTimedChoice(' + node.id + ', ' + index + ')">' + escapeHtml(choice.label) + '</button>';
+                if (choiceConditionIsMet(choice)) content += '<button class="choice-btn" data-choice-index="' + index + '" onclick="selectTimedChoice(' + node.id + ', ' + index + ')">' + escapeHtml(choice.label) + '</button>';
             });
             content += '</div>';
             addMessage(content);
@@ -3192,6 +3331,7 @@
         function selectChoice(nodeId, choiceIndex, choiceLabel) {
             const node = nodes.find(n => n.id === nodeId);
             const choice = node.data.choices[choiceIndex];
+            if (!choice || !choiceConditionIsMet(choice)) return;
             
             // Disable all buttons for this choice
             const buttons = document.querySelectorAll('.choice-btn');
@@ -3390,6 +3530,7 @@ ${'<' + '/html>'}`;
                         nextNodeId = project.nextNodeId || nextNodeId;
                         nextConnectionId = project.nextConnectionId || nextConnectionId;
                         restoreProjectSettings(project);
+                        restoreCamera(project);
 
                         // Render nodes
                         nodes.forEach(node => renderNode(node));
@@ -3429,6 +3570,7 @@ ${'<' + '/html>'}`;
                     nextNodeId = project.nextNodeId || nextNodeId;
                     nextConnectionId = project.nextConnectionId || nextConnectionId;
                     restoreProjectSettings(project);
+                    restoreCamera(project);
                     nodes.forEach(node => renderNode(node));
                     redrawConnections();
                     return true;
