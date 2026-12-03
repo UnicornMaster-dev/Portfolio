@@ -2179,7 +2179,7 @@
             canvas.querySelectorAll('.node').forEach(node => node.remove());
             clearSelection(); nodes.forEach(node => renderNode(node)); redrawConnections();
             panX = 0; panY = 0; scale = 1; updateCanvasTransform();
-        }
+        } // 4
 
         function layoutGeneratedStory() {
             const start = nodes.find(node => node.type === 'start') || nodes[0];
